@@ -7,15 +7,15 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [█████████░░░░░░░░░░░] 45%
-Current phase: Prompt 4   [█████████████████░░░] 87%
-Current prompt            [█████████████████░░░] 87%
+Overall project           [██████████░░░░░░░░░░] 48%
+Current phase: Prompt 5   [█░░░░░░░░░░░░░░░░░░░] 5%
+Current prompt            [█░░░░░░░░░░░░░░░░░░░] 5%
 Frontend                  [████████████████░░░░] 80%
-Backend                   [████████████░░░░░░░░] 58%
-AI integration            [████████████████░░░░] 80%
+Backend                   [█████████████░░░░░░░] 64%
+AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
-Security implementation   [████████████░░░░░░░░] 58%
-Testing and QA            [████████░░░░░░░░░░░░] 42%
+Security implementation   [█████████████░░░░░░░] 64%
+Testing and QA            [█████████░░░░░░░░░░░] 47%
 DevOps/deployment         [██░░░░░░░░░░░░░░░░░] 10%
 ```
 
@@ -41,18 +41,19 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 - ✅ Static analysis and 10 unit tests.
 - 🔵 Android and iOS release/device tests await platform toolchains, signing, Firebase, and real identity environments.
 
-### 🟡 Prompt 4 — production RAG
+### ✅ Prompt 4 — production RAG
 
 - ✅ Ingestion, semantic chunking, embeddings, strict extraction, hybrid vector/semantic search, grounded answers, citations, and refusals.
 - ✅ Tenant/course authorization, malware/SHA gate, retrieval trace, outbox/inbox, Service Bus worker, idempotency foundations.
 - ✅ Authenticated ASP.NET chat endpoints, durable SSE result delivery, safe errors, rate limits, security headers, and readiness check compile in Release.
 - ✅ Eight application tests cover chunk determinism/bounds/sections and answer refusal/tenant/citation gates.
-- ✅ Five HTTP integration tests cover authentication/scope, claim propagation, validation, `202` semantics, security headers, and SSE citations/final state; 13 backend tests pass in total.
-- 🟡 Add database contract and worker redelivery tests to their Docker/Azure-enabled CI gates.
-- ⬜ Add AI Search index provisioning contract and Prompt 4 production/runbook documentation.
-- ⬜ Run full solution build/test/package-vulnerability checks and close Prompt 4.
+- ✅ Five HTTP integration tests cover authentication/scope, claim propagation, validation, `202` semantics, security headers, and SSE citations/final state.
+- ✅ Versioned Azure AI Search index/provisioning contract and two contract tests.
+- ✅ Production RAG architecture/runbook, API, database, security, testing, operations, and complete-source map.
+- ✅ Full Release build (0 warnings/errors), formatting, 15 tests, and NuGet vulnerability audit pass.
+- 🔵 Database RLS/pool, worker redelivery/DLQ, live Azure AI, load, resilience, and recovery gates await Prompt 5/6 infrastructure.
 
-### ⬜ Prompt 5 — DevOps
+### 🟡 Prompt 5 — DevOps
 
 - ⬜ Terraform modules and environment composition.
 - ⬜ Dockerfiles and hardened runtime images.
@@ -81,8 +82,8 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 
 ## Immediate work queue
 
-1. Publish Prompt 4 architecture/operations document and AI Search index contract.
-2. Run complete solution build/test/package-vulnerability checks.
-3. Record Docker/Azure-enabled database/worker contract tests as Prompt 5/6 pipeline gates and close Prompt 4.
-4. Begin Prompt 5 only after Prompt 4 gates pass.
+1. Define the production environment contract, Terraform state bootstrap, module boundaries, networking, identity, and private connectivity.
+2. Implement hardened API/worker container builds and local validation.
+3. Implement GitHub Actions CI/security/plan/deploy/rollback workflows with Azure OIDC and environment approvals.
+4. Add deployment, migration, validation, backup/restore, DR, and AI Search scripts plus Prompt 5 operations documentation.
 

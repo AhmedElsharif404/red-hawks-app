@@ -4,20 +4,30 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ## [Unreleased]
 
-### In progress
-
-- Prompt 4 AI Search index contract, production documentation, and full verification.
-
 ### Added
 
+- Complete Prompt 4 production RAG architecture/runbook with ingestion/query sequences, chunking, embedding, hybrid retrieval, citation, hallucination-prevention, security, API, testing, and operational contracts.
+- Versioned Azure AI Search index definition and OAuth-based provisioning script, including tenant/course/document security filters, HNSW vector profile, semantic ranking fields, and non-retrievable vectors.
+- Two automated Search index contract tests.
+- Prompt 5 Azure deployment, Terraform, containers, GitHub Actions, and operations work started.
+
+### Changed
+
 - Authenticated syllabus-chat API with Entra JWT validation, immutable application identity claims, scope authorization, idempotent question submission, durable SSE answer replay, rate limiting, safe Problem Details, security headers, and PostgreSQL readiness checks.
-- Thirteen backend tests: eight RAG application tests plus five authenticated HTTP/SSE integration tests covering claim propagation, authorization, validation, accepted-resource semantics, security headers, and final citation events.
+- Fifteen backend tests: eight RAG application tests, five authenticated HTTP/SSE integration tests, and two Search index contract tests.
 
 ### Fixed
 
 - Semantic chunks are now flushed before heading changes so evidence cannot inherit the wrong section label.
 - Pathological long sentences and overlap tails can no longer exceed the configured hard token limit.
 - Service Bus processor shutdown now stops processing before disposing the processor.
+
+### Verified
+
+- Full backend Release build: 0 warnings and 0 errors.
+- `dotnet format --verify-no-changes`: passed.
+- Backend tests: 15 passed, 0 failed, 0 skipped.
+- NuGet direct/transitive vulnerability audit: no vulnerable packages reported.
 
 ## [0.4.0-checkpoint] — 2026-12-05
 

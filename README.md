@@ -7,6 +7,7 @@ Red Hawks is a production-oriented, mobile-first student-success platform for un
 - `01-system-architecture.md` — system architecture, diagrams, decisions, APIs, security, deployment, and release gates.
 - `02-database-schema.md` and `database/` — PostgreSQL design, schema, roles/grants, migrations, and verification.
 - `03-flutter-mobile-application.md` and `red-hawks/apps/mobile/` — Flutter application and native Android/iOS hosts.
+- `04-rag-system.md` — production RAG architecture, chunking, embeddings, retrieval, prompts, citations, security, operations, and source map.
 - `red-hawks/services/backend/` — .NET 10 API, application/domain layers, Azure adapters, and asynchronous worker.
 - `PROJECT-REQUIREMENTS.md` — original prompts in required order.
 - `ROADMAP.md` — live checklist and evidence-based progress.
@@ -15,7 +16,7 @@ Red Hawks is a production-oriented, mobile-first student-success platform for un
 
 ## Current status
 
-Prompts 1–3 are complete at their documented verification level. Prompt 4 is in progress: the RAG core and durable worker path compile; authenticated API endpoints, automated RAG tests, and final Prompt 4 verification remain. See `ROADMAP.md` and `HANDOVER.md` before making changes.
+Prompts 1–4 are complete at their documented verification level. Prompt 4 passes the full Release build, formatting gate, 15 automated tests, Search index contract validation, and NuGet vulnerability audit. Prompt 5 (Azure/Terraform/Docker/GitHub Actions deployment) is now in progress. See `ROADMAP.md` and `HANDOVER.md` before making changes.
 
 ## Quick start
 

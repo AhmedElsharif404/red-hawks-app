@@ -26,4 +26,9 @@
     <ProjectReference Include="..\..\src\RedHawks.Infrastructure\RedHawks.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\search\syllabus-chunks.index.json"
+                      LogicalName="RedHawks.Search.syllabus-chunks.index.json" />
+  </ItemGroup>
+
 </Project>

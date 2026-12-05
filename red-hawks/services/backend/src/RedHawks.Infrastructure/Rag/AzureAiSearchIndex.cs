@@ -52,6 +52,8 @@ public sealed class AzureAiSearchIndex(
                 ["chunkId"] = chunk.Id.ToString("D"),
                 ["pageStart"] = chunk.PageStart,
                 ["pageEnd"] = chunk.PageEnd,
+                ["title"] = chunk.HeadingPath.LastOrDefault() ??
+                    $"Syllabus pages {chunk.PageStart}-{chunk.PageEnd}",
                 ["headingPath"] = chunk.HeadingPath,
                 ["content"] = chunk.Content,
                 ["contentVector"] = chunk.Embedding ??

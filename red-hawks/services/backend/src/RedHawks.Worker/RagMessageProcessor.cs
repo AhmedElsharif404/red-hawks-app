@@ -74,34 +74,34 @@ public sealed class RagMessageProcessor(
             switch (args.Message.Subject)
             {
                 case "rag.answer.requested.v1":
-                {
-                    var command = Deserialize<AskSyllabusCommand>(args.Message);
-                    if (tenantId is null || command.TenantId != tenantId)
                     {
-                        throw new InvalidDataException("Message tenant does not match its payload.");
-                    }
+                        var command = Deserialize<AskSyllabusCommand>(args.Message);
+                        if (tenantId is null || command.TenantId != tenantId)
+                        {
+                            throw new InvalidDataException("Message tenant does not match its payload.");
+                        }
 
-                    await scope.ServiceProvider
-                        .GetRequiredService<SyllabusQuestionService>()
-                        .AskAsync(command, args.CancellationToken);
-                    break;
-                }
+                        await scope.ServiceProvider
+                            .GetRequiredService<SyllabusQuestionService>()
+                            .AskAsync(command, args.CancellationToken);
+                        break;
+                    }
                 case "syllabus.extraction.requested.v1":
-                {
-                    var command = Deserialize<ExtractionRequested>(args.Message);
-                    if (tenantId is null || command.TenantId != tenantId)
                     {
-                        throw new InvalidDataException("Message tenant does not match its payload.");
-                    }
+                        var command = Deserialize<ExtractionRequested>(args.Message);
+                        if (tenantId is null || command.TenantId != tenantId)
+                        {
+                            throw new InvalidDataException("Message tenant does not match its payload.");
+                        }
 
-                    await scope.ServiceProvider
-                        .GetRequiredService<SyllabusIngestionService>()
-                        .ExecuteAsync(
-                            command.TenantId,
-                            command.ExtractionRunId,
-                            args.CancellationToken);
-                    break;
-                }
+                        await scope.ServiceProvider
+                            .GetRequiredService<SyllabusIngestionService>()
+                            .ExecuteAsync(
+                                command.TenantId,
+                                command.ExtractionRunId,
+                                args.CancellationToken);
+                        break;
+                    }
                 default:
                     await args.DeadLetterMessageAsync(
                         args.Message,

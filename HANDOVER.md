@@ -1,6 +1,6 @@
 # Red Hawks checkpoint handover
 
-Checkpoint date: 2026-12-05 (America/New_York). Development was paused at the user's request during Prompt 4. This repository root intentionally contains the architecture and database packages beside `red-hawks/`.
+Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at their documented verification levels. Active development is Prompt 5, production Azure delivery. This repository root intentionally contains the architecture and database packages beside `red-hawks/`.
 
 ## Completed packages
 
@@ -8,7 +8,7 @@ Checkpoint date: 2026-12-05 (America/New_York). Development was paused at the us
 - **Prompt 2 — database:** `02-database-schema.md` and `database/001_full_schema.sql`, `002_roles_and_grants.sql`, `003_rag_due_date_fact.sql`, and `900_verify_schema.sql` provide the multi-tenant schema, RLS, audit, soft-delete, outbox/inbox, privacy, chat, citation, and RAG structures. The base schema, roles/grants, verification script, smoke inserts, and audit behavior were executed successfully in embedded PostgreSQL (PGlite). Still required in the target Azure environment: run on the exact supported PostgreSQL major version, validate extensions and ownership/RLS under the real application and migration roles, test backups/PITR and restore, load/performance test indexes, and apply `003` after `001`/`002`.
 - **Prompt 3 — Flutter:** `red-hawks/apps/mobile` is the feature-first Clean Architecture app with Riverpod, GoRouter, Freezed, Dio, Entra/AppAuth PKCE, Firebase messaging, secure storage, dark mode, syllabus review/upload, chat, and native Android/iOS hosts. The last completed mobile-only checkpoint passed `flutter analyze --fatal-infos --fatal-warnings` and **10 unit tests** on Flutter 3.50.2 / Dart 3.14.2. No mobile source changed after those checks, so they cover this Git checkpoint. Android release/device tests remain blocked by the absent Android SDK/emulator; iOS build/signing/device tests require macOS/Xcode and real signing/Firebase files. The integration sign-in test exists but was not executed on a device.
 
-## Prompt 4 exact resume point
+## Prompt 4 completed package
 
 Landed and last compiled successfully as part of the Worker Release build (0 warnings, 0 errors):
 
@@ -20,18 +20,27 @@ Landed and last compiled successfully as part of the Worker Release build (0 war
 - Managed-identity dependency registration in `RedHawks.Infrastructure/DependencyInjection.cs`.
 - Worker outbox publisher, Service Bus consumer, inbox deduplication, retries/dead-lettering, and handlers for RAG answers and syllabus extraction.
 
-Prompt 4 API milestone completed after the original interruption:
+Prompt 4 API and release milestone:
 
 - `src/RedHawks.Api` now implements Entra JWT validation, immutable tenant/user claim extraction, scope authorization, chat session/question endpoints, durable persisted-result SSE, rate limits, safe Problem Details, security headers, liveness, and PostgreSQL readiness. API Release build passes with 0 warnings/errors.
-- `RedHawks.Application.Tests` contains thirteen passing tests: eight chunking/grounded-answer tests and five authenticated HTTP/SSE integration tests.
+- `RedHawks.Application.Tests` contains fifteen passing tests: eight chunking/grounded-answer tests, five authenticated HTTP/SSE integration tests, and two Search index contract tests.
+- `04-rag-system.md` is the production architecture/runbook and complete source map.
+- `search/syllabus-chunks.index.json` and `scripts/provision-search-index.ps1` define and deploy the versioned Azure AI Search projection using an OAuth token instead of an admin key.
+- Full solution Release build passed with 0 warnings/errors, formatting verification passed, 15/15 tests passed, and the NuGet direct/transitive audit reported no vulnerable packages.
 
-Still not complete:
+External Prompt 4 gates remain intentionally 🔵, not falsely marked verified: PostgreSQL RLS/pool tests, Service Bus redelivery/DLQ tests, live Azure AI contracts, golden RAG evaluation, load/resilience, and recovery. Prompt 5/6 must provide their environments and CI evidence.
 
-- Add API integration, PostgreSQL contract/RLS, worker redelivery, and Azure AI Search contract tests. Production values must continue to come from Key Vault/App Service references or environment variables.
-- Publish the Prompt 4 production architecture/runbook and explicit AI Search index provisioning contract.
-- Rebuild the whole solution after the API wiring and run package-vulnerability scanning. Do not move to Prompt 5 until Prompt 4 tests and documentation are complete.
+## Prompt 5 exact resume point
 
-Start with Prompt 4 integration tests and `04-rag-system.md`, then run the backend commands below.
+Build the production Azure delivery package without changing the approved architecture:
+
+1. Terraform bootstrap/state and reusable modules for networking, Front Door/WAF, App Service API/worker, PostgreSQL Flexible Server, Blob/Defender, Key Vault, Service Bus, Azure OpenAI, Document Intelligence, AI Search, Application Insights/Log Analytics, managed Prometheus/Grafana, private DNS/endpoints, alerts, and RBAC.
+2. Hardened multi-stage API/worker Dockerfiles running as non-root with health checks and pinned base images/digests where release automation can maintain them.
+3. GitHub Actions for PR verification, SAST/SCA/secrets/container/IaC scanning, Terraform plan, OIDC deployment, environment approvals, database migration, slot deployment/smoke/swap, mobile validation, and rollback.
+4. Idempotent deployment, validation, migration, rollback, backup/restore, DR, and Search provisioning scripts.
+5. `05-devops-deployment.md`, environment variable contract, cost/scale defaults, runbooks, tests, and updated repository documentation.
+
+Never commit real subscription IDs, tenant IDs, domains, credentials, database passwords, Firebase files, or student data. Use variable examples containing only safe placeholders.
 
 ## Setup and verification commands
 
@@ -44,8 +53,9 @@ dotnet build RedHawks.slnx -c Release --no-restore
 dotnet test RedHawks.slnx -c Release --no-build
 dotnet list RedHawks.slnx package --vulnerable --include-transitive
 
-# Last confirmed Prompt 4 build
-dotnet build src/RedHawks.Worker/RedHawks.Worker.csproj -c Release
+# Prompt 4 formatting and dependency gates
+dotnet format RedHawks.slnx --verify-no-changes --no-restore
+dotnet list RedHawks.slnx package --vulnerable --include-transitive
 
 # Flutter — from red-hawks/apps/mobile
 flutter pub get
@@ -70,7 +80,7 @@ External prerequisites: Azure subscription and Entra/External ID app registratio
 
 ## Remaining prompts
 
-Continue in this exact order after Prompt 4: **5 DevOps** (Azure deployment, Terraform, Docker, GitHub Actions, secrets, App Service/PostgreSQL/Blob/Key Vault/Application Insights, deployment scripts); **6 QA** (unit, integration, API, UI, security, performance strategy and suites); **7 Security** (FERPA, OWASP Top 10, Azure threat/abuse/control/encryption/identity review and mitigations); **8 CTO review** (architecture, security, performance, cost, scalability, code, missing features/debt, and final production launch checklist). The authoritative wording is preserved in `PROJECT-REQUIREMENTS.md`.
+Continue in this exact order: **5 DevOps** (active); **6 QA** (unit, integration, API, UI, security, performance strategy and suites); **7 Security** (FERPA, OWASP Top 10, Azure threat/abuse/control/encryption/identity review and mitigations); **8 CTO review** (architecture, security, performance, cost, scalability, code, missing features/debt, and final production launch checklist). The authoritative wording is preserved in `PROJECT-REQUIREMENTS.md`.
 
 ## Files outside Git
 
