@@ -1,0 +1,87 @@
+# Red Hawks delivery roadmap
+
+Status legend: ✅ completed and verified · 🟡 in progress · ⬜ not started · 🔴 blocked/failed · 🔵 implemented, awaiting testing.
+
+Percentages are weighted by remaining engineering and verification work, not file count. A phase cannot reach 100% until its documented build, test, security, and production gates pass.
+
+## Progress snapshot — 2026-12-05
+
+```text
+Overall project           [████████░░░░░░░░░░░░] 40%
+Current phase: Prompt 4   [██████████████░░░░░░] 70%
+Current prompt            [██████████████░░░░░░] 70%
+Frontend                  [████████████████░░░░] 80%
+Backend                   [█████████░░░░░░░░░░░] 45%
+AI integration            [██████████████░░░░░░] 70%
+Database                  [█████████████████░░░] 85%
+Security implementation   [██████████░░░░░░░░░░] 50%
+Testing and QA            [██████░░░░░░░░░░░░░░] 30%
+DevOps/deployment         [██░░░░░░░░░░░░░░░░░] 10%
+```
+
+## Prompt checklist
+
+### ✅ Prompt 1 — system architecture
+
+- ✅ Context, container, component, deployment, infrastructure, security, database, and RAG diagrams.
+- ✅ API contracts, sequence diagrams, ADRs, monitoring, CI/CD, test plan, and release gates.
+- ✅ .NET 10 LTS production runtime decision.
+
+### ✅ Prompt 2 — PostgreSQL
+
+- ✅ Multi-tenant schema, forced RLS, audit, soft delete, privacy, outbox/inbox, chat, citation, and RAG tables.
+- ✅ Roles/grants, due-date migration, verification SQL, and migration strategy.
+- ✅ Embedded PostgreSQL execution and smoke verification.
+- 🔵 Azure PostgreSQL version/extensions/role ownership, backup/restore, and production load validation are launch-environment gates.
+
+### ✅ Prompt 3 — Flutter
+
+- ✅ Feature-first Clean Architecture modules, Riverpod, routing, Dio, Freezed, secure auth/token storage, themes/dark mode.
+- ✅ Android/iOS native hosts, syllabus upload/review, AI chat, notifications, accessibility-minded UI.
+- ✅ Static analysis and 10 unit tests.
+- 🔵 Android and iOS release/device tests await platform toolchains, signing, Firebase, and real identity environments.
+
+### 🟡 Prompt 4 — production RAG
+
+- ✅ Ingestion, semantic chunking, embeddings, strict extraction, hybrid vector/semantic search, grounded answers, citations, and refusals.
+- ✅ Tenant/course authorization, malware/SHA gate, retrieval trace, outbox/inbox, Service Bus worker, idempotency foundations.
+- 🔵 PostgreSQL chat repository and worker compiled in Release.
+- 🟡 Implement authenticated ASP.NET chat endpoints and durable SSE result delivery.
+- ⬜ Add application, integration, contract, security, and redelivery tests.
+- ⬜ Add AI Search index provisioning contract and Prompt 4 production/runbook documentation.
+- ⬜ Run full solution build/test/package-vulnerability checks and close Prompt 4.
+
+### ⬜ Prompt 5 — DevOps
+
+- ⬜ Terraform modules and environment composition.
+- ⬜ Dockerfiles and hardened runtime images.
+- ⬜ GitHub Actions CI, security scanning, plans, deployments, approvals, and rollback.
+- ⬜ Key Vault/App Service configuration, Azure resources, deployment and disaster-recovery scripts.
+
+### ⬜ Prompt 6 — QA
+
+- ⬜ Risk-based test strategy and traceability matrix.
+- ⬜ Backend unit/integration/API/contract suites.
+- ⬜ Flutter unit/widget/integration/accessibility suites.
+- ⬜ Security, performance, resilience, and data-isolation automation.
+
+### ⬜ Prompt 7 — security
+
+- ⬜ FERPA data inventory, flows, retention, access/audit controls, and operational procedures.
+- ⬜ STRIDE threat model and abuse cases.
+- ⬜ OWASP MASVS/API/Top 10 and Azure security review with mitigations.
+- ⬜ Encryption, identity, secrets, incident response, and residual-risk register.
+
+### ⬜ Prompt 8 — CTO review and launch
+
+- ⬜ Architecture, code, performance, cost, scalability, security, reliability, and operability review.
+- ⬜ Missing features, technical debt, bottlenecks, and cost model.
+- ⬜ Production readiness scorecard and final launch checklist.
+
+## Immediate work queue
+
+1. Finish Prompt 4 API identity, message submission, SSE, error handling, throttling, and readiness endpoints.
+2. Add Prompt 4 tests and validate the solution.
+3. Publish Prompt 4 architecture/operations document and checkpoint GitHub.
+4. Begin Prompt 5 only after Prompt 4 gates pass.
+
