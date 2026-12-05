@@ -162,7 +162,7 @@ class OnboardingHeader extends StatelessWidget {
     return Column(
       children: <Widget>[
         if (showLogo) ...<Widget>[
-          const Center(child: RedHawksBrand()),
+          const Center(child: OnboardingLogo()),
           const SizedBox(height: 16),
         ],
         Semantics(
@@ -488,5 +488,23 @@ class OnboardingEmailField extends StatelessWidget {
         return isPlausibleEmail(text) ? null : strings.emailInvalid;
       },
     );
+  }
+}
+
+/// Brand mark that shrinks to fit narrow screens and large text.
+class OnboardingLogo extends StatelessWidget {
+  const OnboardingLogo({this.height, super.key});
+
+  /// Fixed height to scale the mark to; null keeps its natural size.
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) {
+    final logo = FittedBox(
+      fit: height == null ? BoxFit.scaleDown : BoxFit.contain,
+      child: const RedHawksBrand(),
+    );
+    final fixed = height;
+    return fixed == null ? logo : SizedBox(height: fixed, child: logo);
   }
 }

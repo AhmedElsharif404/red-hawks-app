@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
-import '../../../shared/presentation/red_hawks_brand.dart';
 import 'l10n/onboarding_strings.dart';
 import 'onboarding_keys.dart';
 import 'onboarding_paths.dart';
@@ -31,7 +30,7 @@ class WelcomeScreen extends StatelessWidget {
         Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Transform.scale(scale: 1.35, child: const RedHawksBrand()),
+            child: const OnboardingLogo(height: 54),
           ),
         ),
         const SizedBox(height: 16),

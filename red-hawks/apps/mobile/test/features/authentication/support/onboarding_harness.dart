@@ -191,8 +191,13 @@ class OnboardingHarness {
   final SharedPreferences preferences;
   final TestClock clock;
 
-  String get location =>
-      router.routerDelegate.currentConfiguration.uri.toString();
+  /// Location of the top page, including pages opened with `push`.
+  String get location {
+    final config = router.routerDelegate.currentConfiguration;
+    final top = config.isEmpty ? null : config.last;
+    final uri = top is ImperativeRouteMatch ? top.matches.uri : config.uri;
+    return uri.toString();
+  }
 
   OnboardingFlowState get flow => container.read(onboardingFlowProvider);
   OnboardingFlowController get flowController =>
@@ -259,7 +264,7 @@ Future<OnboardingHarness> pumpOnboarding(
   addTearDown(refresh.dispose);
   container
     ..listen(authenticationControllerProvider, (_, _) => refresh.value++)
-    ..listen(onboardingFlowProvider, (_, _) => refresh.value++);
+    ..listen(onboardingRedirectTrigger, (_, _) => refresh.value++);
 
   final router = GoRouter(
     initialLocation: initialLocation,
@@ -341,3 +346,18 @@ void usePhoneSurface(WidgetTester tester, {Size size = const Size(390, 844)}) {
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 }
+
+/// Scrolls [key] into view, taps it and settles unless [settle] is false.
+Future<void> tapKey(WidgetTester tester, Key key, {bool settle = true}) async {
+  final finder = find.byKey(key);
+  await tester.ensureVisible(finder);
+  await tester.pump();
+  await tester.tap(finder);
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}
+
+Uri currentUri(OnboardingHarness harness) => Uri.parse(harness.location);

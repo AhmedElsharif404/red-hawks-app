@@ -24,10 +24,16 @@ class CreateAccountScreen extends ConsumerStatefulWidget {
 
 class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _email = TextEditingController(
-    text: ref.read(onboardingFlowProvider).pendingEmail,
-  );
+  late final TextEditingController _email;
   (String, OnboardingTone)? _status;
+
+  @override
+  void initState() {
+    super.initState();
+    _email = TextEditingController(
+      text: ref.read(onboardingFlowProvider).pendingEmail,
+    );
+  }
 
   @override
   void dispose() {

@@ -45,6 +45,11 @@ abstract final class OnboardingPaths {
       );
 }
 
+/// Refresh the router on this, not the whole flow, or refreshes can undo pops.
+final onboardingRedirectTrigger = onboardingFlowProvider.select(
+  (flow) => flow.preferencesPending,
+);
+
 /// Onboarding redirect policy for the app router's `redirect` callback.
 String? onboardingRedirect({
   required AsyncValue<AuthSession?> auth,
