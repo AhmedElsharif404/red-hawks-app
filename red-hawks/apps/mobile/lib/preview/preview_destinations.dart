@@ -41,19 +41,19 @@ enum PreviewDestination {
     PreviewGroup.onboarding,
     _pendingEmail,
   ),
-  resetPassword(
-    '0.5',
-    'Reset password',
-    '/reset-password',
-    PreviewGroup.onboarding,
-    _signedOut,
-  ),
   preferences(
-    '0.6',
+    '0.5',
     'Optional preferences',
     '/onboarding/preferences',
     PreviewGroup.onboarding,
     _newAccount,
+  ),
+  resetPassword(
+    '0.6',
+    'Reset password',
+    '/reset-password',
+    PreviewGroup.onboarding,
+    _signedOut,
   ),
   chooseLanguage(
     '0.7',
