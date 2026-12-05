@@ -1,11 +1,11 @@
 {
-    "name": "red_hawks_mobile",
-    "short_name": "red_hawks_mobile",
+    "name": "Red Hawks preview",
+    "short_name": "Red Hawks",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#B80025",
+    "description": "Red Hawks milestone preview with simulated data only.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
