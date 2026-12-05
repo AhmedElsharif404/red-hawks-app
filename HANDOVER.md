@@ -44,11 +44,19 @@ Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are
 
 ## Current frontend resume point
 
-1. Render and visually inspect every page of `references/Red_Hawks_App_Screens_Revised.pdf` using the PDF workflow.
-2. Inventory the existing Flutter routes, feature screens, reusable widgets, states, buttons, localization, theme, assets, and tests.
-3. Create a page-numbered screen/control/navigation/state checklist that distinguishes reference requirements, approved changes, implementation, verification, and backend dependency.
-4. Close every frontend gap, then run Flutter format/analyze/test/navigation/integration gates and capture numbered screenshots.
-5. Stop for user visual and functional approval. Do not restart the DevOps plan below before approval.
+The visual/code audit is complete in `FRONTEND-COMPLETION-CHECKLIST.md`: 19/19 PDF pages inspected, 73 distinct layouts inventoried, 11 approximate route screens present but incomplete, 62 missing/not separate, and 0 fully design-matched plus widget/navigation/screenshot verified. The prior 80% was feature scaffolding; evidence-based frontend completion is 15%.
+
+Baseline on Flutter 3.50.2 / Dart 3.14.2: analyzer passed with no issues and 10 tests passed. No frontend source was changed during the audit.
+
+Resume in this order:
+
+1. Add the approved origami logo assets with provenance/usage permission, typography/tokens, ARB localization for English/Spanish/Arabic, RTL, responsive shell, and `Home/Courses/Calendar/Connect/More` navigation.
+2. Implement screens in reference order, beginning with secure hosted-identity onboarding (do not recreate local passwords), then Home, Courses, Calendar, Connect/campus, and More.
+3. Use API repositories and honest unavailable/empty/error states; never ship preview fixtures in production runtime paths.
+4. Add widget/router/accessibility/golden/offline tests as each layout lands and checkpoint each reference-page group.
+5. Capture screenshots named by reference ID; run Android/iOS integration gates where toolchains/credentials exist; stop for user review.
+
+At the checkpoint the user reported exactly 15% Codex allowance remaining, so no implementation task was started after the audit. Start a new session/allowance before coding.
 
 ## Prompt 5 eventual resume point
 

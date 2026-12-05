@@ -8,6 +8,7 @@ Red Hawks is a production-oriented, mobile-first student-success platform for un
 - `02-database-schema.md` and `database/` — PostgreSQL design, schema, roles/grants, migrations, and verification.
 - `03-flutter-mobile-application.md` and `red-hawks/apps/mobile/` — Flutter application and native Android/iOS hosts.
 - `04-rag-system.md` — production RAG architecture, chunking, embeddings, retrieval, prompts, citations, security, operations, and source map.
+- `FRONTEND-COMPLETION-CHECKLIST.md` — page-by-page 73-layout UI/control/navigation/state audit and verification plan.
 - `red-hawks/services/backend/` — .NET 10 API, application/domain layers, Azure adapters, and asynchronous worker.
 - `PROJECT-REQUIREMENTS.md` — original prompts in required order.
 - `ROADMAP.md` — live checklist and evidence-based progress.

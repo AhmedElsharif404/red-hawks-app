@@ -7,10 +7,10 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [██████████░░░░░░░░░░] 49%
-Current phase: Frontend   [████████████████░░░░] 80%
-Current priority          [░░░░░░░░░░░░░░░░░░░░] 0% audited
-Frontend                  [████████████████░░░░] 80%
+Overall project           [████████░░░░░░░░░░░░] 40%
+Current phase: Frontend   [███░░░░░░░░░░░░░░░░░] 15%
+Current priority: audit   [████████████████████] 100%
+Frontend                  [███░░░░░░░░░░░░░░░░░] 15%
 Backend                   [█████████████░░░░░░░] 64%
 AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
@@ -63,9 +63,9 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 ## 🟡 User-priority frontend completion and review
 
-- 🟡 Render and audit all 19 PDF design-reference pages.
-- ⬜ Inventory every main/secondary screen, control, state, and navigation flow.
-- ⬜ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
+- ✅ Render and audit all 19 PDF design-reference pages.
+- ✅ Inventory all 73 distinct main/secondary screen-state layouts, controls, states, and navigation flows in `FRONTEND-COMPLETION-CHECKLIST.md`.
+- ✅ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
 - ⬜ Complete missing/incorrect screens and sub-screens without fake production data.
 - ⬜ Wire every interactive control to intended behavior or navigation.
 - ⬜ Verify logo, colors, typography, animation, light/dark mode, localization, responsiveness, and accessibility.
@@ -96,9 +96,9 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 ## Immediate work queue
 
-1. Save and verify the partial Prompt 5 checkpoint on GitHub.
-2. Render and inspect the complete 19-page design reference.
-3. Publish the exhaustive frontend screen/control/navigation/state audit.
-4. Implement and verify frontend gaps, capture screenshots, then stop for user approval.
-5. Resume Prompt 5 only after explicit approval.
+1. ✅ Save and verify the partial Prompt 5 checkpoint on GitHub.
+2. ✅ Render/inspect all 19 pages and publish the 73-layout audit.
+3. ⬜ On the next session, build the design system/assets/localization and correct the five-tab shell before feature screens.
+4. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
+5. ⬜ Resume Prompt 5 only after explicit approval.
 
