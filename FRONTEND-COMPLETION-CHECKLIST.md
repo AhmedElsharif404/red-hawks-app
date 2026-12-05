@@ -1,7 +1,9 @@
 # Red Hawks frontend completion checklist
 
-Audit date: 2026-12-05 (America/New_York)  
-Source of truth: all 19 visually rendered pages of `references/Red_Hawks_App_Screens_Revised.pdf`, plus the current Flutter route/widget/test inventory.  
+Audit date: 2026-12-05 (America/New_York)
+
+Source of truth: all 19 visually rendered pages of `references/Red_Hawks_App_Screens_Revised.pdf`, plus the current Flutter route/widget/test inventory.
+
 Status legend: ✅ complete and verified · 🟡 in progress · ⬜ not started · 🔴 blocked/failed · 🔵 implemented but incomplete or awaiting the required verification.
 
 ## Audit result
