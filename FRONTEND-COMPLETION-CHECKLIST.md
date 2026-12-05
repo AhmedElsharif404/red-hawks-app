@@ -24,19 +24,19 @@ The earlier 80% figure represented feature-module scaffolding, not approved-desi
 
 ## Global implementation checklist
 
-- 🔴 The approved origami LaGuardia Red Hawks logo is absent from Flutter assets; the current `RedHawksBrand` uses a generic school icon and text.
-- 🔵 Crimson/light/dark theme foundations exist, but typography, radii, spacing, compact navigation, surface colors, and dark-page visual regression are not verified against the reference.
+- 🔴 The approved origami LaGuardia Red Hawks logo source and redistribution provenance are absent. `assets/branding/README.md` records the exact institution-supplied asset/permission/variant requirements; `RedHawksBrand` now uses an accessible typographic fallback and does not extract the PDF raster.
+- 🔵 PDF-derived crimson/light/dark colors, licensed Inter typography, radii, spacing, surfaces, 48-pixel controls, and component themes are implemented and focused-tested; full-screen light/dark goldens remain.
 - 🔵 Five-tab shell exists, but labels/destinations are `Home / Courses / Calendar / Ask AI / Settings`; the approved shell is `Home / Courses / Calendar / Connect / More`.
 - 🔵 Entra/Google PKCE sign-in is implemented. Reference local email/password/account flows conflict with the approved centralized-identity security decision and must remain hosted by Entra; the app still needs approved welcome, language, cancellation, failure, and handoff UI.
-- 🔴 No ARB/localized product strings exist. Declaring English/Spanish/Arabic locales does not translate the hard-coded English UI.
-- 🔵 RTL framework support exists through Flutter localization delegates, but Arabic layouts and mirrored navigation have not been tested.
-- 🔵 Light/dark mode persistence exists; only theme-object unit coverage exists, not screen-level golden/accessibility coverage.
+- 🔵 Generated ARB catalogs now provide the same 315 English/Spanish/Arabic keys, app-wide generated delegates, English fallback, and persisted locale selection. Existing feature screens still need to replace their hard-coded English strings as Agents 2 and 3 implement them.
+- 🔵 Arabic directionality and the reusable language selector pass RTL and 200% text-scale widget tests; full feature-layout and mirrored-navigation coverage remains.
+- 🔵 System/light/dark persistence and token contrast are unit-tested; screen-level golden/accessibility coverage remains.
 - 🔵 Generic loading/error/empty widgets exist. Offline detection, cached/stale state, success states, skeletons, and per-flow recovery are incomplete.
 - 🔵 Responsive width constraints exist on sign-in only. Compact phone, large phone, tablet, split-screen, landscape, keyboard, and text-scale layouts are unverified.
-- 🔵 Basic semantics/tooltips exist in places. WCAG 2.2 AA contrast, focus order, 48x48 targets, dynamic type to 200%, screen readers, reduced motion, and keyboard/switch access are unverified.
+- 🔵 Shared brand/button/language controls have meaningful semantics, 48-pixel targets, AA primary-action contrast, RTL, and 200% text-scale tests. Full-screen focus order, screen readers, reduced motion, and keyboard/switch access remain unverified.
 - 🔴 Approved hawk motion/map animation and reduced-motion fallback are not implemented.
 - 🔵 API repositories avoid fake runtime data. Preview-only fixtures and a deterministic screenshot harness do not yet exist.
-- 🔴 No widget, route/navigation, golden, semantics, localization, or offline-state test suites exist; the only integration test covers the two sign-in choices.
+- 🔵 Focused theme persistence, locale persistence/fallback, ARB parity, Arabic RTL, 200% text scale, brand semantics, and shared-control widget tests exist. Route/navigation, golden, feature-state, offline, and native integration suites remain.
 - 🔴 No final screen screenshots have been captured.
 
 ## 0 - Onboarding and account access (9 layouts)
@@ -179,7 +179,8 @@ Each implemented data screen must have deterministic tests and screenshots for a
 
 - ✅ Baseline `flutter analyze --fatal-infos --fatal-warnings`: no issues.
 - ✅ Baseline `flutter test`: 10 passed.
-- ⬜ `dart format --output=none --set-exit-if-changed lib test integration_test` after implementation.
+- ✅ Flutter foundation analyzer: no issues; 20/20 tests passed on Flutter 3.50.2 / Dart 3.14.2.
+- ✅ `dart format --output=none --set-exit-if-changed lib test integration_test` for the Flutter foundation.
 - ⬜ Widget tests for every layout and all applicable state variants.
 - ⬜ Router tests for every navigation edge listed above.
 - ⬜ Accessibility tests for semantics, text scale, focus order, tap targets, contrast, RTL, and reduced motion.

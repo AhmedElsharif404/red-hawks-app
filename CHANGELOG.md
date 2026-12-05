@@ -17,6 +17,10 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### Added
 
+- Flutter design-system foundation derived from the approved PDF: crimson/surface palette, Inter typography, spacing/radius/target tokens, component themes, and accessible shared brand, button, language, and status controls.
+- Official Inter 4.1 static fonts with OFL license, pinned release source, and SHA-256 provenance.
+- Generated ARB localization with 315 matching English, Spanish, and Arabic keys, English fallback, persisted locale selection, reusable onboarding language selector, and app-wide delegate integration.
+- Focused theme/locale/widget coverage for persistence, ARB parity, Arabic RTL, 200% text scaling, semantics, 48-pixel targets, and light/dark contrast.
 - Complete Prompt 4 production RAG architecture/runbook with ingestion/query sequences, chunking, embedding, hybrid retrieval, citation, hallucination-prevention, security, API, testing, and operational contracts.
 - Versioned Azure AI Search index definition and OAuth-based provisioning script, including tenant/course/document security filters, HNSW vector profile, semantic ranking fields, and non-retrievable vectors.
 - Two automated Search index contract tests.
@@ -26,6 +30,7 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### Changed
 
+- `RedHawksBrand` now uses an accessible typographic fallback instead of implying that a generic school icon is the approved logo. The missing institution-authorized origami asset and usage provenance are documented explicitly.
 - Authenticated syllabus-chat API with Entra JWT validation, immutable application identity claims, scope authorization, idempotent question submission, durable SSE answer replay, rate limiting, safe Problem Details, security headers, and PostgreSQL readiness checks.
 - Fifteen backend tests: eight RAG application tests, five authenticated HTTP/SSE integration tests, and two Search index contract tests.
 
@@ -37,6 +42,7 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### Verified
 
+- Flutter 3.50.2 / Dart 3.14.2 formatting and fatal analyzer checks passed; 20/20 unit and widget tests passed.
 - Full backend Release build: 0 warnings and 0 errors.
 - `dotnet format --verify-no-changes`: passed.
 - Backend tests: 15 passed, 0 failed, 0 skipped.

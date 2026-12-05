@@ -1,13 +1,11 @@
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/theme_controller.dart';
+import '../l10n/generated/app_localizations.dart';
+import '../l10n/locale_controller.dart';
 
 class RedHawksApp extends ConsumerWidget {
   const RedHawksApp({super.key});
@@ -19,22 +17,16 @@ class RedHawksApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
-      title: 'Red Hawks',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: RedHawksTheme.light(),
       darkTheme: RedHawksTheme.dark(),
       themeMode: themeMode,
       locale: locale,
-      supportedLocales: const <Locale>[
-        Locale('en'),
-        Locale('es'),
-        Locale('ar'),
-      ],
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localeListResolutionCallback: (preferred, supported) =>
+          resolveAppLocale(preferred, supported),
       routerConfig: router,
     );
   }

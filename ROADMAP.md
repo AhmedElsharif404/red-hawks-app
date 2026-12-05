@@ -8,14 +8,14 @@ Percentages are weighted by remaining engineering and verification work, not fil
 
 ```text
 Overall project           [████████░░░░░░░░░░░░] 40%
-Current phase: Frontend   [███░░░░░░░░░░░░░░░░░] 15%
-Current priority: audit   [████████████████████] 100%
-Frontend                  [███░░░░░░░░░░░░░░░░░] 15%
+Current phase: Frontend   [████░░░░░░░░░░░░░░░░] 20%
+Current priority: foundation [████████████████████] 100%
+Frontend                  [████░░░░░░░░░░░░░░░░] 20%
 Backend                   [█████████████░░░░░░░] 64%
 AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
 Security implementation   [█████████████░░░░░░░] 64%
-Testing and QA            [█████████░░░░░░░░░░░] 47%
+Testing and QA            [██████████░░░░░░░░░░] 50%
 DevOps/deployment         [████░░░░░░░░░░░░░░░░] 18% (paused)
 ```
 
@@ -38,7 +38,7 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 - ✅ Feature-first Clean Architecture modules, Riverpod, routing, Dio, Freezed, secure auth/token storage, themes/dark mode.
 - ✅ Android/iOS native hosts, syllabus upload/review, AI chat, notifications, accessibility-minded UI.
-- ✅ Static analysis and 10 unit tests.
+- ✅ Static analysis and 20 unit/widget tests at the Flutter foundation checkpoint.
 - 🔵 Android and iOS release/device tests await platform toolchains, signing, Firebase, and real identity environments.
 
 ### ✅ Prompt 4 — production RAG
@@ -66,6 +66,8 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 - ✅ Render and audit all 19 PDF design-reference pages.
 - ✅ Inventory all 73 distinct main/secondary screen-state layouts, controls, states, and navigation flows in `FRONTEND-COMPLETION-CHECKLIST.md`.
 - ✅ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
+- ✅ Add the PDF-derived design tokens, licensed Inter fonts, persisted English/Spanish/Arabic generated-localization foundation, Arabic RTL coverage, and accessible shared controls.
+- 🔴 Add the approved origami logo after an institution-authorized source asset and redistribution provenance are supplied; the PDF raster is not an approved distributable asset.
 - ⬜ Complete missing/incorrect screens and sub-screens without fake production data.
 - ⬜ Wire every interactive control to intended behavior or navigation.
 - ⬜ Verify logo, colors, typography, animation, light/dark mode, localization, responsiveness, and accessibility.
@@ -98,7 +100,8 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 1. ✅ Save and verify the partial Prompt 5 checkpoint on GitHub.
 2. ✅ Render/inspect all 19 pages and publish the 73-layout audit.
-3. ⬜ On the next session, build the design system/assets/localization and correct the five-tab shell before feature screens.
-4. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
-5. ⬜ Resume Prompt 5 only after explicit approval.
+3. ✅ Build the design system/font/localization foundation and document the missing approved-logo provenance gate.
+4. ⬜ Correct the five-tab shell and implement feature screens from the shared foundation.
+5. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
+6. ⬜ Resume Prompt 5 only after explicit approval.
 

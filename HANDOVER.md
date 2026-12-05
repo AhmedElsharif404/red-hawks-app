@@ -6,7 +6,7 @@ Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at th
 
 - **Prompt 1 — architecture:** `01-system-architecture.md` contains the C4 views, database/RAG/security/deployment/infrastructure designs, sequences, API contracts, folder plan, release gates, observability, CI/testing plan, and ADRs. The design uses a modular ASP.NET API plus asynchronous workers, PostgreSQL row-level security, Azure Service Bus/outbox, Blob Storage, Azure AI Search, Azure OpenAI, managed identities, and zero-trust tenant scoping. The runtime decision is **.NET 10 LTS**, not the requested .NET 9, because .NET 9 reached end of support on 2026-11-10; deploying an unsupported runtime violates the production/security requirements.
 - **Prompt 2 — database:** `02-database-schema.md` and `database/001_full_schema.sql`, `002_roles_and_grants.sql`, `003_rag_due_date_fact.sql`, and `900_verify_schema.sql` provide the multi-tenant schema, RLS, audit, soft-delete, outbox/inbox, privacy, chat, citation, and RAG structures. The base schema, roles/grants, verification script, smoke inserts, and audit behavior were executed successfully in embedded PostgreSQL (PGlite). Still required in the target Azure environment: run on the exact supported PostgreSQL major version, validate extensions and ownership/RLS under the real application and migration roles, test backups/PITR and restore, load/performance test indexes, and apply `003` after `001`/`002`.
-- **Prompt 3 — Flutter:** `red-hawks/apps/mobile` is the feature-first Clean Architecture app with Riverpod, GoRouter, Freezed, Dio, Entra/AppAuth PKCE, Firebase messaging, secure storage, dark mode, syllabus review/upload, chat, and native Android/iOS hosts. The last completed mobile-only checkpoint passed `flutter analyze --fatal-infos --fatal-warnings` and **10 unit tests** on Flutter 3.50.2 / Dart 3.14.2. No mobile source changed after those checks, so they cover this Git checkpoint. Android release/device tests remain blocked by the absent Android SDK/emulator; iOS build/signing/device tests require macOS/Xcode and real signing/Firebase files. The integration sign-in test exists but was not executed on a device.
+- **Prompt 3 — Flutter:** `red-hawks/apps/mobile` is the feature-first Clean Architecture app with Riverpod, GoRouter, Freezed, Dio, Entra/AppAuth PKCE, Firebase messaging, secure storage, dark mode, syllabus review/upload, chat, and native Android/iOS hosts. The Flutter foundation checkpoint passed `flutter analyze --fatal-infos --fatal-warnings` and **20 tests** on Flutter 3.50.2 / Dart 3.14.2. Android release/device tests remain blocked by the absent Android SDK/emulator; iOS build/signing/device tests require macOS/Xcode and real signing/Firebase files. The integration sign-in test exists but was not executed on a device.
 
 ## Prompt 4 completed package
 
@@ -44,19 +44,39 @@ Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are
 
 ## Current frontend resume point
 
-The visual/code audit is complete in `FRONTEND-COMPLETION-CHECKLIST.md`: 19/19 PDF pages inspected, 73 distinct layouts inventoried, 11 approximate route screens present but incomplete, 62 missing/not separate, and 0 fully design-matched plus widget/navigation/screenshot verified. The prior 80% was feature scaffolding; evidence-based frontend completion is 15%.
+The visual/code audit is complete in `FRONTEND-COMPLETION-CHECKLIST.md`: 19/19 PDF pages inspected, 73 distinct layouts inventoried, 11 approximate route screens present but incomplete, 62 missing/not separate, and 0 fully design-matched plus widget/navigation/screenshot verified. The prior 80% was feature scaffolding. The design-system/localization foundation is now implemented and focused-tested; evidence-based frontend completion is 20% while feature screens, navigation, goldens, and native verification remain.
 
-Baseline on Flutter 3.50.2 / Dart 3.14.2: analyzer passed with no issues and 10 tests passed. No frontend source was changed during the audit.
+Flutter foundation on Flutter 3.50.2 / Dart 3.14.2:
+
+- PDF-derived crimson, surface, spacing, radius, Inter typography, 48-pixel control, and light/dark component tokens are in `lib/core/theme/`.
+- `lib/l10n/app_en.arb`, `app_es.arb`, and `app_ar.arb` contain the same 315 generated-localization keys. The authoritative generated import is `package:red_hawks_mobile/l10n/generated/app_localizations.dart`; `BuildContext.l10n` is available from `package:red_hawks_mobile/l10n/app_localizations_context.dart`.
+- The reusable persisted locale API is `localeProvider`; onboarding and settings call `ref.read(localeProvider.notifier).setLanguage(AppLanguage.arabic)` or `.setLocale(const Locale('ar'))`. Unsupported or missing values fall back to English.
+- Shared components are `RedHawksBrand`, `RedHawksPrimaryButton`, `RedHawksSecondaryButton`, `RedHawksLanguageSelector`, `RedHawksStatusView`, and `RedHawksErrorView`.
+- Theme and locale preferences remain non-sensitive `SharedPreferences` values. Locale changes, Arabic RTL, ARB parity, 200% text scaling, brand semantics, control targets, and light/dark contrast have focused coverage.
+- The approved origami LaGuardia Red Hawks logo source is still missing. Do not extract the raster image from the reference PDF. `assets/branding/README.md` records the required institution-supplied asset, permission, variants, usage rules, and provenance; the app uses a typographic fallback until then.
+- Analyzer passed with no issues and 20 tests passed. Live Entra/API flows were not run because no test identity/environment credentials were supplied. Android device/release and iOS build/device gates remain external.
+
+Foundation usage example:
+
+```dart
+final l10n = context.l10n;
+await ref
+    .read(localeProvider.notifier)
+    .setLanguage(AppLanguage.spanish);
+
+RedHawksPrimaryButton(
+  label: l10n.welcomeGetStarted,
+  onPressed: onGetStarted,
+);
+```
 
 Resume in this order:
 
-1. Add the approved origami logo assets with provenance/usage permission, typography/tokens, ARB localization for English/Spanish/Arabic, RTL, responsive shell, and `Home/Courses/Calendar/Connect/More` navigation.
+1. Use the shared foundation to implement the responsive `Home/Courses/Calendar/Connect/More` shell and feature screens; add the approved origami logo only after the missing provenance/permission package is supplied.
 2. Implement screens in reference order, beginning with secure hosted-identity onboarding (do not recreate local passwords), then Home, Courses, Calendar, Connect/campus, and More.
 3. Use API repositories and honest unavailable/empty/error states; never ship preview fixtures in production runtime paths.
 4. Add widget/router/accessibility/golden/offline tests as each layout lands and checkpoint each reference-page group.
 5. Capture screenshots named by reference ID; run Android/iOS integration gates where toolchains/credentials exist; stop for user review.
-
-At the checkpoint the user reported exactly 15% Codex allowance remaining, so no implementation task was started after the audit. Start a new session/allowance before coding.
 
 ## Prompt 5 eventual resume point
 
