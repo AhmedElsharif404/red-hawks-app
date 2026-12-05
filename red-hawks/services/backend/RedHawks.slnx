@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RedHawks.Api/RedHawks.Api.csproj" />
+    <Project Path="src/RedHawks.Application/RedHawks.Application.csproj" />
+    <Project Path="src/RedHawks.Domain/RedHawks.Domain.csproj" />
+    <Project Path="src/RedHawks.Infrastructure/RedHawks.Infrastructure.csproj" />
+    <Project Path="src/RedHawks.Worker/RedHawks.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RedHawks.Application.Tests/RedHawks.Application.Tests.csproj" />
+  </Folder>
+</Solution>

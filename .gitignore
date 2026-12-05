@@ -1,0 +1,45 @@
+# .NET build and local-user state
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/*.suo
+
+# Flutter/Dart generated caches (generated source under lib remains tracked)
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+
+# Android/iOS local and signing material
+**/.gradle/
+**/local.properties
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.mobileprovision
+**/GoogleService-Info.plist
+**/google-services.json
+**/Pods/
+**/.symlinks/
+**/DerivedData/
+**/xcuserdata/
+
+# Secrets and local overrides
+**/.env
+**/.env.*
+!**/.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/secrets.json
+
+# Editor and operating-system files
+**/.idea/
+**/.vscode/
+**/*.iml
+.DS_Store
+Thumbs.db
+
