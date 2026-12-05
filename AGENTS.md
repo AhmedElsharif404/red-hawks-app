@@ -4,7 +4,7 @@ These instructions apply to the entire repository.
 
 ## Mission and order of work
 
-Build Red Hawks as a production student-success platform for 100,000+ students. Preserve `PROJECT-REQUIREMENTS.md` and complete prompts in order. The current resume point is recorded in `HANDOVER.md`; do not skip ahead while an earlier prompt has unmet verification gates.
+Build Red Hawks as a production student-success platform for 100,000+ students. Preserve `PROJECT-REQUIREMENTS.md` and normally complete prompts in order. The user has explicitly paused Prompt 5 and made complete Flutter frontend fidelity/verification the current priority. Do not resume Prompt 5 until the user completes visual and functional frontend review and explicitly approves resumption. The exact resume points are recorded in `HANDOVER.md`.
 
 ## Required workflow
 
@@ -15,6 +15,7 @@ Build Red Hawks as a production student-success platform for 100,000+ students. 
 5. Verify changes proportionally: format/static analysis, unit tests, builds, integration/contract tests, secret scan, then production gates where infrastructure is available.
 6. Update `ROADMAP.md`, `CHANGELOG.md`, and `HANDOVER.md` at every significant milestone.
 7. Commit and push each significant milestone to `origin` without force-pushing. Confirm `HEAD`, the tracking branch, and the remote branch SHA match.
+8. For the current frontend priority, audit every rendered page of the 19-page reference PDF, maintain a screen/control/navigation matrix, preserve approved visual identity, and distinguish implementation completion from backend-connected availability.
 
 ## Technology constraints
 

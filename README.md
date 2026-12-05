@@ -16,7 +16,7 @@ Red Hawks is a production-oriented, mobile-first student-success platform for un
 
 ## Current status
 
-Prompts 1–4 are complete at their documented verification level. Prompt 4 passes the full Release build, formatting gate, 15 automated tests, Search index contract validation, and NuGet vulnerability audit. Prompt 5 (Azure/Terraform/Docker/GitHub Actions deployment) is now in progress. See `ROADMAP.md` and `HANDOVER.md` before making changes.
+Prompts 1–4 are complete at their documented verification level. Prompt 5 has a safe partial checkpoint but is paused by explicit user direction. The active priority is completing and visually reviewing the Flutter frontend against the 19-page approved reference before DevOps resumes. See `ROADMAP.md` and `HANDOVER.md` before making changes.
 
 ## Quick start
 

@@ -7,16 +7,16 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [██████████░░░░░░░░░░] 48%
-Current phase: Prompt 5   [█░░░░░░░░░░░░░░░░░░░] 5%
-Current prompt            [█░░░░░░░░░░░░░░░░░░░] 5%
+Overall project           [██████████░░░░░░░░░░] 49%
+Current phase: Frontend   [████████████████░░░░] 80%
+Current priority          [░░░░░░░░░░░░░░░░░░░░] 0% audited
 Frontend                  [████████████████░░░░] 80%
 Backend                   [█████████████░░░░░░░] 64%
 AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
 Security implementation   [█████████████░░░░░░░] 64%
 Testing and QA            [█████████░░░░░░░░░░░] 47%
-DevOps/deployment         [██░░░░░░░░░░░░░░░░░] 10%
+DevOps/deployment         [████░░░░░░░░░░░░░░░░] 18% (paused)
 ```
 
 ## Prompt checklist
@@ -53,12 +53,26 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 - ✅ Full Release build (0 warnings/errors), formatting, 15 tests, and NuGet vulnerability audit pass.
 - 🔵 Database RLS/pool, worker redelivery/DLQ, live Azure AI, load, resilience, and recovery gates await Prompt 5/6 infrastructure.
 
-### 🟡 Prompt 5 — DevOps
+### 🔵 Prompt 5 — DevOps (paused by user)
 
 - ⬜ Terraform modules and environment composition.
-- ⬜ Dockerfiles and hardened runtime images.
+- 🔵 Hardened API/worker Dockerfiles implemented; local execution awaits Docker/Trivy tooling.
+- ✅ Managed-identity PostgreSQL token authentication policy and App Service worker health surface compile; 19 backend tests pass.
 - ⬜ GitHub Actions CI, security scanning, plans, deployments, approvals, and rollback.
 - ⬜ Key Vault/App Service configuration, Azure resources, deployment and disaster-recovery scripts.
+
+## 🟡 User-priority frontend completion and review
+
+- 🟡 Render and audit all 19 PDF design-reference pages.
+- ⬜ Inventory every main/secondary screen, control, state, and navigation flow.
+- ⬜ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
+- ⬜ Complete missing/incorrect screens and sub-screens without fake production data.
+- ⬜ Wire every interactive control to intended behavior or navigation.
+- ⬜ Verify logo, colors, typography, animation, light/dark mode, localization, responsiveness, and accessibility.
+- ⬜ Complete loading, empty, error, success, and offline states.
+- ⬜ Pass Flutter formatting, analysis, unit/widget/navigation tests, and applicable integration tests.
+- ⬜ Capture screenshots organized by original screen numbering.
+- ⬜ Provide local launch/preview instructions and stop for user visual/functional approval.
 
 ### ⬜ Prompt 6 — QA
 
@@ -82,8 +96,9 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 
 ## Immediate work queue
 
-1. Define the production environment contract, Terraform state bootstrap, module boundaries, networking, identity, and private connectivity.
-2. Implement hardened API/worker container builds and local validation.
-3. Implement GitHub Actions CI/security/plan/deploy/rollback workflows with Azure OIDC and environment approvals.
-4. Add deployment, migration, validation, backup/restore, DR, and AI Search scripts plus Prompt 5 operations documentation.
+1. Save and verify the partial Prompt 5 checkpoint on GitHub.
+2. Render and inspect the complete 19-page design reference.
+3. Publish the exhaustive frontend screen/control/navigation/state audit.
+4. Implement and verify frontend gaps, capture screenshots, then stop for user approval.
+5. Resume Prompt 5 only after explicit approval.
 

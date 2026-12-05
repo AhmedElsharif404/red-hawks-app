@@ -1,6 +1,7 @@
 using Azure.AI.DocumentIntelligence;
 using Azure.AI.OpenAI;
 using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents;
 using Azure.Storage.Blobs;
 using Microsoft.Extensions.Configuration;
@@ -36,8 +37,15 @@ public static class DependencyInjection
             throw new InvalidOperationException("ConnectionStrings:Postgres is required.");
         }
 
+        var postgres = configuration
+            .GetSection(PostgresOptions.SectionName)
+            .Get<PostgresOptions>()
+            ?? new PostgresOptions();
+        postgres.Validate(connectionString);
+
         services.AddSingleton(azureAi);
         services.AddSingleton(rag);
+        services.AddSingleton(postgres);
         services.AddSingleton(_ => new DefaultAzureCredential(
             new DefaultAzureCredentialOptions
             {
@@ -56,7 +64,28 @@ public static class DependencyInjection
         services.AddSingleton(serviceProvider => new BlobServiceClient(
             new Uri(azureAi.BlobServiceEndpoint),
             serviceProvider.GetRequiredService<DefaultAzureCredential>()));
-        services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
+        services.AddSingleton(serviceProvider =>
+        {
+            var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
+            if (postgres.UsesAzureManagedIdentity)
+            {
+                dataSourceBuilder.UsePeriodicPasswordProvider(
+                    async (_, cancellationToken) =>
+                    {
+                        var token = await serviceProvider
+                            .GetRequiredService<DefaultAzureCredential>()
+                            .GetTokenAsync(
+                                new TokenRequestContext(
+                                    ["https://ossrdbms-aad.database.windows.net/.default"]),
+                                cancellationToken);
+                        return token.Token;
+                    },
+                    TimeSpan.FromMinutes(postgres.AccessTokenRefreshMinutes),
+                    TimeSpan.FromSeconds(postgres.AccessTokenRetrySeconds));
+            }
+
+            return dataSourceBuilder.Build();
+        });
 
         services.AddSingleton<ITokenCounter, OpenAiTokenCounter>();
         services.AddSingleton<SemanticChunker>();

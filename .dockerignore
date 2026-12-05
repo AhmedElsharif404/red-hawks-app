@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.dart_tool/
+**/.terraform/
+**/*.user
+**/*.tfstate*
+red-hawks/services/backend/tests/
+red-hawks/services/backend/search/
+red-hawks/services/backend/scripts/
+references/
+.git/
+.github/
+infrastructure/
+*.md

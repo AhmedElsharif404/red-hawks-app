@@ -1,6 +1,6 @@
 # Red Hawks checkpoint handover
 
-Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at their documented verification levels. Active development is Prompt 5, production Azure delivery. This repository root intentionally contains the architecture and database packages beside `red-hawks/`.
+Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at their documented verification levels. Prompt 5 is explicitly paused by the user at a safe partial checkpoint. Active work is the complete Flutter frontend audit/implementation/review against the approved 19-page PDF. Do not resume Prompt 5 without explicit user approval.
 
 ## Completed packages
 
@@ -30,7 +30,27 @@ Prompt 4 API and release milestone:
 
 External Prompt 4 gates remain intentionally 🔵, not falsely marked verified: PostgreSQL RLS/pool tests, Service Bus redelivery/DLQ tests, live Azure AI contracts, golden RAG evaluation, load/resilience, and recovery. Prompt 5/6 must provide their environments and CI evidence.
 
-## Prompt 5 exact resume point
+## Prompt 5 paused checkpoint
+
+Implemented and locally verified before the priority change:
+
+- Managed-identity PostgreSQL access tokens through Npgsql's periodic password provider, with connection strings required to be passwordless and TLS-protected in Azure mode.
+- Four policy tests for PostgreSQL authentication mode, password rejection, TLS enforcement, and invalid mode rejection.
+- The queue worker now hosts App Service-compatible `/health/live` and PostgreSQL-backed `/health/ready` endpoints while retaining its background processors.
+- Multi-stage API and worker Dockerfiles use exact .NET patch tags, Release publish, non-root UID 1654, port 8080, and chiseled runtime images.
+- Full backend Release build passed with 0 warnings/errors; 19 tests passed.
+
+Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are absent locally. Terraform, GitHub Actions, Azure resources, and deployment/DR scripts remain unstarted.
+
+## Current frontend resume point
+
+1. Render and visually inspect every page of `references/Red_Hawks_App_Screens_Revised.pdf` using the PDF workflow.
+2. Inventory the existing Flutter routes, feature screens, reusable widgets, states, buttons, localization, theme, assets, and tests.
+3. Create a page-numbered screen/control/navigation/state checklist that distinguishes reference requirements, approved changes, implementation, verification, and backend dependency.
+4. Close every frontend gap, then run Flutter format/analyze/test/navigation/integration gates and capture numbered screenshots.
+5. Stop for user visual and functional approval. Do not restart the DevOps plan below before approval.
+
+## Prompt 5 eventual resume point
 
 Build the production Azure delivery package without changing the approved architecture:
 

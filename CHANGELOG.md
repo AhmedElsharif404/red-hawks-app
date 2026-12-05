@@ -4,12 +4,18 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ## [Unreleased]
 
+### In progress
+
+- Prompt 5 is paused at a verified partial checkpoint while the complete Flutter screen/control/navigation audit and implementation take priority.
+
 ### Added
 
 - Complete Prompt 4 production RAG architecture/runbook with ingestion/query sequences, chunking, embedding, hybrid retrieval, citation, hallucination-prevention, security, API, testing, and operational contracts.
 - Versioned Azure AI Search index definition and OAuth-based provisioning script, including tenant/course/document security filters, HNSW vector profile, semantic ranking fields, and non-retrievable vectors.
 - Two automated Search index contract tests.
 - Prompt 5 Azure deployment, Terraform, containers, GitHub Actions, and operations work started.
+- Passwordless Azure managed-identity authentication for PostgreSQL with TLS/password safety validation and four automated policy tests.
+- App Service-compatible worker liveness/readiness endpoints and hardened multi-stage API/worker Dockerfiles using non-root chiseled .NET runtime images.
 
 ### Changed
 
@@ -28,6 +34,7 @@ All notable project milestones are recorded here. Dates use America/New_York.
 - `dotnet format --verify-no-changes`: passed.
 - Backend tests: 15 passed, 0 failed, 0 skipped.
 - NuGet direct/transitive vulnerability audit: no vulnerable packages reported.
+- Partial Prompt 5 backend checkpoint: full Release build passed with 0 warnings/errors and 19/19 tests passed.
 
 ## [0.4.0-checkpoint] — 2026-12-05
 
