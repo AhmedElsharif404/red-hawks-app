@@ -20,16 +20,18 @@ Landed and last compiled successfully as part of the Worker Release build (0 war
 - Managed-identity dependency registration in `RedHawks.Infrastructure/DependencyInjection.cs`.
 - Worker outbox publisher, Service Bus consumer, inbox deduplication, retries/dead-lettering, and handlers for RAG answers and syllabus extraction.
 
-Interrupted/not complete:
+Prompt 4 API milestone completed after the original interruption:
 
-- `src/RedHawks.Api/Program.cs` was restored as a minimal buildable health endpoint after the authenticated API/SSE edit was interrupted. Implement JWT validation and immutable tenant/user claim resolution; POST chat-session and message routes; 202 response; durable/resumable SSE polling of the persisted assistant message; safe problem details; rate limiting; and readiness checks.
-- Add safe configuration templates and validation for `Identity`, `AzureAi`, `Rag`, `ServiceBus`, and PostgreSQL. Current committed appsettings files contain no credentials and do not yet include those sections; production values must come from Key Vault/App Service references or environment variables.
-- Add RAG automated tests. `tests/RedHawks.Application.Tests/UnitTest1.cs` is still the template. Required first tests: semantic chunk determinism/bounds/overlap/page citations; tenant filter enforcement; no-approved-syllabus refusal; weak-evidence refusal; forged-citation rejection; outbox idempotency; worker redelivery; and PostgreSQL/Azure Search contract tests.
+- `src/RedHawks.Api` now implements Entra JWT validation, immutable tenant/user claim extraction, scope authorization, chat session/question endpoints, durable persisted-result SSE, rate limits, safe Problem Details, security headers, liveness, and PostgreSQL readiness. API Release build passes with 0 warnings/errors.
+- `RedHawks.Application.Tests` contains eight passing tests for chunking and grounded-answer security behavior.
+
+Still not complete:
+
+- Add API integration, PostgreSQL contract/RLS, worker redelivery, and Azure AI Search contract tests. Production values must continue to come from Key Vault/App Service references or environment variables.
+- Publish the Prompt 4 production architecture/runbook and explicit AI Search index provisioning contract.
 - Rebuild the whole solution after the API wiring and run package-vulnerability scanning. Do not move to Prompt 5 until Prompt 4 tests and documentation are complete.
 
-Checkpoint-only verification also rebuilt the restored API project in Release with **0 warnings and 0 errors**; it verifies compilation, not the missing Prompt 4 API behavior.
-
-Start with `red-hawks/services/backend/src/RedHawks.Api/Program.cs`, then run the backend commands below.
+Start with Prompt 4 integration tests and `04-rag-system.md`, then run the backend commands below.
 
 ## Setup and verification commands
 

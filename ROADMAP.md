@@ -7,15 +7,15 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [████████░░░░░░░░░░░░] 40%
-Current phase: Prompt 4   [██████████████░░░░░░] 70%
-Current prompt            [██████████████░░░░░░] 70%
+Overall project           [█████████░░░░░░░░░░░] 44%
+Current phase: Prompt 4   [████████████████░░░░] 82%
+Current prompt            [████████████████░░░░] 82%
 Frontend                  [████████████████░░░░] 80%
-Backend                   [█████████░░░░░░░░░░░] 45%
-AI integration            [██████████████░░░░░░] 70%
+Backend                   [███████████░░░░░░░░░] 55%
+AI integration            [████████████████░░░░] 78%
 Database                  [█████████████████░░░] 85%
-Security implementation   [██████████░░░░░░░░░░] 50%
-Testing and QA            [██████░░░░░░░░░░░░░░] 30%
+Security implementation   [████████████░░░░░░░░] 58%
+Testing and QA            [████████░░░░░░░░░░░░] 38%
 DevOps/deployment         [██░░░░░░░░░░░░░░░░░] 10%
 ```
 
@@ -45,9 +45,9 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 
 - ✅ Ingestion, semantic chunking, embeddings, strict extraction, hybrid vector/semantic search, grounded answers, citations, and refusals.
 - ✅ Tenant/course authorization, malware/SHA gate, retrieval trace, outbox/inbox, Service Bus worker, idempotency foundations.
-- 🔵 PostgreSQL chat repository and worker compiled in Release.
-- 🟡 Implement authenticated ASP.NET chat endpoints and durable SSE result delivery.
-- ⬜ Add application, integration, contract, security, and redelivery tests.
+- ✅ Authenticated ASP.NET chat endpoints, durable SSE result delivery, safe errors, rate limits, security headers, and readiness check compile in Release.
+- ✅ Eight application tests cover chunk determinism/bounds/sections and answer refusal/tenant/citation gates.
+- 🟡 Add API integration, database contract, security, and worker redelivery tests.
 - ⬜ Add AI Search index provisioning contract and Prompt 4 production/runbook documentation.
 - ⬜ Run full solution build/test/package-vulnerability checks and close Prompt 4.
 
@@ -80,8 +80,8 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 
 ## Immediate work queue
 
-1. Finish Prompt 4 API identity, message submission, SSE, error handling, throttling, and readiness endpoints.
-2. Add Prompt 4 tests and validate the solution.
-3. Publish Prompt 4 architecture/operations document and checkpoint GitHub.
+1. Add Prompt 4 API integration, PostgreSQL contract, and worker redelivery tests.
+2. Publish Prompt 4 architecture/operations document and AI Search index contract.
+3. Run complete solution build/test/package-vulnerability checks and close Prompt 4.
 4. Begin Prompt 5 only after Prompt 4 gates pass.
 

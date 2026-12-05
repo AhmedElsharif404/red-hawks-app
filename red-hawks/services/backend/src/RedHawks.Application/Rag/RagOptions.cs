@@ -35,9 +35,19 @@ public sealed class RagOptions
             throw new InvalidOperationException("Rag search candidate/result counts are invalid.");
         }
 
+        if (SearchCandidateCount > 1_000 || EmbeddingBatchSize is < 1 or > 64)
+        {
+            throw new InvalidOperationException("Rag search candidate count or embedding batch size is invalid.");
+        }
+
         if (EvidenceTokenBudget is < 1_500 or > 12_000)
         {
             throw new InvalidOperationException("Rag:EvidenceTokenBudget must be between 1500 and 12000.");
+        }
+
+        if (MinimumRerankerScore is < 0 or > 4)
+        {
+            throw new InvalidOperationException("Rag:MinimumRerankerScore must be between 0 and 4.");
         }
     }
 }

@@ -6,7 +6,17 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### In progress
 
-- Prompt 4 authenticated chat API, durable SSE delivery, automated RAG tests, and production documentation.
+- Prompt 4 API/database/worker integration tests and production documentation.
+
+### Added
+
+- Authenticated syllabus-chat API with Entra JWT validation, immutable application identity claims, scope authorization, idempotent question submission, durable SSE answer replay, rate limiting, safe Problem Details, security headers, and PostgreSQL readiness checks.
+- Eight RAG application tests covering semantic chunk boundaries, deterministic identities, long-sentence token limits, page/table metadata, refusal behavior, tenant-scoped retrieval, and forged-citation rejection.
+
+### Fixed
+
+- Semantic chunks are now flushed before heading changes so evidence cannot inherit the wrong section label.
+- Pathological long sentences and overlap tails can no longer exceed the configured hard token limit.
 
 ## [0.4.0-checkpoint] — 2026-12-05
 

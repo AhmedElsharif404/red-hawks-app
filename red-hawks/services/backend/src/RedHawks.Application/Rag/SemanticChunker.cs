@@ -35,9 +35,22 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
         {
             if (atom.Kind is LayoutBlockKind.Title or LayoutBlockKind.Heading)
             {
+                if (buffer.Count > 0)
+                {
+                    chunks.Add(BuildChunk(
+                        tenantId,
+                        courseId,
+                        documentId,
+                        extractionRunId,
+                        chunks.Count,
+                        buffer,
+                        activeHeadings));
+                    buffer.Clear();
+                }
+
                 if (!string.IsNullOrWhiteSpace(atom.Heading ?? atom.Text))
                 {
-                    activeHeadings = [atom.Heading ?? atom.Text.Trim()];
+                    activeHeadings = [NormalizeHeading(atom.Heading ?? atom.Text)];
                 }
 
                 continue;
@@ -55,6 +68,12 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
                     buffer,
                     activeHeadings));
                 buffer = OverlapTail(buffer);
+                if (buffer.Count > 0 &&
+                    _tokenCounter.Count(Render(buffer.Append(atom), activeHeadings)) >
+                    _options.MaximumChunkTokens)
+                {
+                    buffer.Clear();
+                }
             }
 
             buffer.Add(atom);
@@ -77,7 +96,10 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
 
     private IEnumerable<LayoutBlock> SplitOversizedBlock(LayoutBlock block)
     {
-        if (_tokenCounter.Count(block.Text) <= _options.MaximumChunkTokens)
+        var bodyLimit = Math.Max(
+            _options.TargetChunkTokens,
+            _options.MaximumChunkTokens - 128);
+        if (_tokenCounter.Count(block.Text) <= bodyLimit)
         {
             yield return block;
             yield break;
@@ -89,14 +111,17 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
         var builder = new StringBuilder();
         foreach (var sentence in sentences)
         {
-            var candidate = builder.Length == 0 ? sentence : $"{builder} {sentence}";
-            if (builder.Length > 0 && _tokenCounter.Count(candidate) > _options.MaximumChunkTokens)
+            foreach (var segment in SplitLongSentence(sentence, bodyLimit))
             {
-                yield return block with { Text = builder.ToString() };
-                builder.Clear();
-            }
+                var candidate = builder.Length == 0 ? segment : $"{builder} {segment}";
+                if (builder.Length > 0 && _tokenCounter.Count(candidate) > bodyLimit)
+                {
+                    yield return block with { Text = builder.ToString() };
+                    builder.Clear();
+                }
 
-            builder.Append(sentence).Append('.');
+                builder.Append(segment).Append('.');
+            }
         }
 
         if (builder.Length > 0)
@@ -108,11 +133,16 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
     private List<LayoutBlock> OverlapTail(IReadOnlyList<LayoutBlock> source)
     {
         var tail = new List<LayoutBlock>();
+        if (_options.OverlapTokens == 0)
+        {
+            return tail;
+        }
+
         var tokenCount = 0;
         for (var index = source.Count - 1; index >= 0; index--)
         {
             var next = _tokenCounter.Count(source[index].Text);
-            if (tail.Count > 0 && tokenCount + next > _options.OverlapTokens)
+            if (tokenCount + next > _options.OverlapTokens)
             {
                 break;
             }
@@ -134,6 +164,13 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
         IReadOnlyList<string> headings)
     {
         var content = Render(blocks, headings);
+        var tokenCount = _tokenCounter.Count(content);
+        if (tokenCount > _options.MaximumChunkTokens)
+        {
+            throw new InvalidDataException(
+                $"Chunk {ordinal} contains {tokenCount} tokens, exceeding the configured maximum.");
+        }
+
         var id = RagIdentity.DeterministicChunkId(
             tenantId,
             documentId,
@@ -152,9 +189,49 @@ public sealed class SemanticChunker(ITokenCounter tokenCounter, RagOptions optio
             blocks.Max(block => block.PageNumber),
             headings.ToArray(),
             content,
-            _tokenCounter.Count(content),
+            tokenCount,
             RagIdentity.Sha256Hex(content),
             RagIdentity.SearchKey(id));
+    }
+
+    private IEnumerable<string> SplitLongSentence(string sentence, int tokenLimit)
+    {
+        if (_tokenCounter.Count(sentence) <= tokenLimit)
+        {
+            yield return sentence;
+            yield break;
+        }
+
+        var words = sentence.Split(
+            (char[]?)null,
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var builder = new StringBuilder();
+        foreach (var word in words)
+        {
+            var candidate = builder.Length == 0 ? word : $"{builder} {word}";
+            if (builder.Length > 0 && _tokenCounter.Count(candidate) > tokenLimit)
+            {
+                yield return builder.ToString();
+                builder.Clear();
+            }
+
+            builder.Append(word).Append(' ');
+        }
+
+        if (builder.Length > 0)
+        {
+            yield return builder.ToString().TrimEnd();
+        }
+    }
+
+    private static string NormalizeHeading(string value)
+    {
+        var normalized = string.Join(
+            ' ',
+            value.Split(
+                (char[]?)null,
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        return normalized.Length <= 500 ? normalized : normalized[..500];
     }
 
     private static string Render(
