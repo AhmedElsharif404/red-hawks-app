@@ -75,6 +75,12 @@ List<RouteBase> appRoutes({
             path: '/home',
             builder: (context, state) => const DashboardScreen(),
           ),
+          // Inside the shell so notification links can push tab routes:
+          // go_router 18 cannot re-push a StatefulShellRoute over a root page.
+          GoRoute(
+            path: '/notifications',
+            builder: (context, state) => const NotificationScreen(),
+          ),
         ],
       ),
       StatefulShellBranch(
@@ -149,10 +155,6 @@ List<RouteBase> appRoutes({
     path: '/assignments',
     builder: (context, state) =>
         AssignmentScreen(courseId: state.uri.queryParameters['courseId']),
-  ),
-  GoRoute(
-    path: '/notifications',
-    builder: (context, state) => const NotificationScreen(),
   ),
   GoRoute(
     path: '/syllabus-imports/:importId/review',
