@@ -220,22 +220,21 @@ class _MoreGroup extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: RedHawksSpacing.sm),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: scheme.surface,
-          border: Border.all(color: scheme.outlineVariant),
+      // A Material, not a DecoratedBox, so tile ink stays visible.
+      child: Material(
+        color: scheme.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          side: BorderSide(color: scheme.outlineVariant),
           borderRadius: BorderRadius.circular(RedHawksRadii.medium),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(RedHawksRadii.medium),
-          child: Column(
-            children: <Widget>[
-              for (final (index, child) in children.indexed) ...<Widget>[
-                if (index > 0) const Divider(height: 1),
-                child,
-              ],
+        child: Column(
+          children: <Widget>[
+            for (final (index, child) in children.indexed) ...<Widget>[
+              if (index > 0) const Divider(height: 1),
+              child,
             ],
-          ),
+          ],
         ),
       ),
     );

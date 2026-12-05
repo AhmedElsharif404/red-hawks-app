@@ -72,6 +72,13 @@ Future<_App> _pump(
 }
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
@@ -313,13 +320,7 @@ void main() {
       await _tap(tester, find.byKey(ShellTab.connect.key));
       expect(app.location, '/connect');
       expect(find.byKey(const Key('connect.unavailable')), findsOneWidget);
-      await _tap(
-        tester,
-        find.descendant(
-          of: find.byKey(const Key('connect.unavailable')),
-          matching: find.byType(ButtonStyleButton),
-        ),
-      );
+      await _tap(tester, find.text('Explore campus support'));
       expect(app.location, '/more/campus-resources');
       expect(_selectedTab(tester), ShellTab.more.index);
     });
