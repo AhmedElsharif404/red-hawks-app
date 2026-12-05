@@ -6,17 +6,18 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### In progress
 
-- Prompt 4 API/database/worker integration tests and production documentation.
+- Prompt 4 AI Search index contract, production documentation, and full verification.
 
 ### Added
 
 - Authenticated syllabus-chat API with Entra JWT validation, immutable application identity claims, scope authorization, idempotent question submission, durable SSE answer replay, rate limiting, safe Problem Details, security headers, and PostgreSQL readiness checks.
-- Eight RAG application tests covering semantic chunk boundaries, deterministic identities, long-sentence token limits, page/table metadata, refusal behavior, tenant-scoped retrieval, and forged-citation rejection.
+- Thirteen backend tests: eight RAG application tests plus five authenticated HTTP/SSE integration tests covering claim propagation, authorization, validation, accepted-resource semantics, security headers, and final citation events.
 
 ### Fixed
 
 - Semantic chunks are now flushed before heading changes so evidence cannot inherit the wrong section label.
 - Pathological long sentences and overlap tails can no longer exceed the configured hard token limit.
+- Service Bus processor shutdown now stops processing before disposing the processor.
 
 ## [0.4.0-checkpoint] — 2026-12-05
 

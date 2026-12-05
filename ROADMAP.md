@@ -7,15 +7,15 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [█████████░░░░░░░░░░░] 44%
-Current phase: Prompt 4   [████████████████░░░░] 82%
-Current prompt            [████████████████░░░░] 82%
+Overall project           [█████████░░░░░░░░░░░] 45%
+Current phase: Prompt 4   [█████████████████░░░] 87%
+Current prompt            [█████████████████░░░] 87%
 Frontend                  [████████████████░░░░] 80%
-Backend                   [███████████░░░░░░░░░] 55%
-AI integration            [████████████████░░░░] 78%
+Backend                   [████████████░░░░░░░░] 58%
+AI integration            [████████████████░░░░] 80%
 Database                  [█████████████████░░░] 85%
 Security implementation   [████████████░░░░░░░░] 58%
-Testing and QA            [████████░░░░░░░░░░░░] 38%
+Testing and QA            [████████░░░░░░░░░░░░] 42%
 DevOps/deployment         [██░░░░░░░░░░░░░░░░░] 10%
 ```
 
@@ -47,7 +47,8 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 - ✅ Tenant/course authorization, malware/SHA gate, retrieval trace, outbox/inbox, Service Bus worker, idempotency foundations.
 - ✅ Authenticated ASP.NET chat endpoints, durable SSE result delivery, safe errors, rate limits, security headers, and readiness check compile in Release.
 - ✅ Eight application tests cover chunk determinism/bounds/sections and answer refusal/tenant/citation gates.
-- 🟡 Add API integration, database contract, security, and worker redelivery tests.
+- ✅ Five HTTP integration tests cover authentication/scope, claim propagation, validation, `202` semantics, security headers, and SSE citations/final state; 13 backend tests pass in total.
+- 🟡 Add database contract and worker redelivery tests to their Docker/Azure-enabled CI gates.
 - ⬜ Add AI Search index provisioning contract and Prompt 4 production/runbook documentation.
 - ⬜ Run full solution build/test/package-vulnerability checks and close Prompt 4.
 
@@ -80,8 +81,8 @@ DevOps/deployment         [██░░░░░░░░░░░░░░░�
 
 ## Immediate work queue
 
-1. Add Prompt 4 API integration, PostgreSQL contract, and worker redelivery tests.
-2. Publish Prompt 4 architecture/operations document and AI Search index contract.
-3. Run complete solution build/test/package-vulnerability checks and close Prompt 4.
+1. Publish Prompt 4 architecture/operations document and AI Search index contract.
+2. Run complete solution build/test/package-vulnerability checks.
+3. Record Docker/Azure-enabled database/worker contract tests as Prompt 5/6 pipeline gates and close Prompt 4.
 4. Begin Prompt 5 only after Prompt 4 gates pass.
 

@@ -23,7 +23,7 @@ Landed and last compiled successfully as part of the Worker Release build (0 war
 Prompt 4 API milestone completed after the original interruption:
 
 - `src/RedHawks.Api` now implements Entra JWT validation, immutable tenant/user claim extraction, scope authorization, chat session/question endpoints, durable persisted-result SSE, rate limits, safe Problem Details, security headers, liveness, and PostgreSQL readiness. API Release build passes with 0 warnings/errors.
-- `RedHawks.Application.Tests` contains eight passing tests for chunking and grounded-answer security behavior.
+- `RedHawks.Application.Tests` contains thirteen passing tests: eight chunking/grounded-answer tests and five authenticated HTTP/SSE integration tests.
 
 Still not complete:
 

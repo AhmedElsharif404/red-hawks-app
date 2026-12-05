@@ -41,17 +41,9 @@ public sealed class RagMessageProcessor(
         finally
         {
             await _processor.StopProcessingAsync(CancellationToken.None);
-        }
-    }
-
-    public override async Task StopAsync(CancellationToken cancellationToken)
-    {
-        if (_processor is not null)
-        {
             await _processor.DisposeAsync();
+            _processor = null;
         }
-
-        await base.StopAsync(cancellationToken);
     }
 
     private async Task ProcessAsync(ProcessMessageEventArgs args)
