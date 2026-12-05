@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -165,8 +165,7 @@ class PreviewApiClient implements ApiClient {
       DateTime(_now.year, _now.month, _now.day + offset, hour, minute);
   String _at(int offset, int hour, [int minute = 0]) =>
       _day(offset, hour, minute).toUtc().toIso8601String();
-  String _date(int offset) =>
-      _day(offset).toIso8601String().substring(0, 10);
+  String _date(int offset) => _day(offset).toIso8601String().substring(0, 10);
 
   Map<String, Object?> _course(
     String id,
@@ -188,7 +187,13 @@ class PreviewApiClient implements ApiClient {
   };
 
   List<Map<String, Object?>> _courses() => <Map<String, Object?>>[
-    _course('csc-101', 'CSC 101', 'Principles of Computer Science', 'Midterm', 2),
+    _course(
+      'csc-101',
+      'CSC 101',
+      'Principles of Computer Science',
+      'Midterm',
+      2,
+    ),
     _course('mat-201', 'MAT 201', 'Calculus I', 'Homework 6', 4),
     _course('eng-101', 'ENG 101', 'Composition I', 'Essay draft', 6),
   ];

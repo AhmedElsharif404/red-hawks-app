@@ -65,7 +65,13 @@ enum PreviewDestination {
   home('1', 'Home', '/home', PreviewGroup.shell, _signedIn),
   courses('2', 'Courses', '/courses', PreviewGroup.shell, _signedIn),
   calendar('3', 'Calendar', '/calendar', PreviewGroup.shell, _signedIn),
-  connect('4', 'Connect (unavailable)', '/connect', PreviewGroup.shell, _signedIn),
+  connect(
+    '4',
+    'Connect (unavailable)',
+    '/connect',
+    PreviewGroup.shell,
+    _signedIn,
+  ),
   more('5', 'More', '/more', PreviewGroup.shell, _signedIn),
   courseDetail(
     'course',

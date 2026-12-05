@@ -50,9 +50,8 @@ class PreviewFrame extends ConsumerWidget {
                       child: GestureDetector(
                         key: menuKey,
                         behavior: HitTestBehavior.opaque,
-                        onTap: () => ref.read(appRouterProvider).go(
-                          previewIndexPath,
-                        ),
+                        onTap: () =>
+                            ref.read(appRouterProvider).go(previewIndexPath),
                         child: const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 12),
                           child: Center(
