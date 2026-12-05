@@ -51,7 +51,7 @@ class CourseDetailScreen extends ConsumerWidget {
                 OutlinedButton.icon(
                   onPressed: data.currentSyllabusId == null
                       ? null
-                      : () => context.go('/ask?courseId=$courseId'),
+                      : () => context.push('/ask?courseId=$courseId'),
                   icon: const Icon(Icons.auto_awesome_rounded),
                   label: const Text('Ask syllabus'),
                 ),
