@@ -42,9 +42,9 @@ Implemented and locally verified before the priority change:
 
 Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are absent locally. Terraform, GitHub Actions, Azure resources, and deployment/DR scripts remain unstarted.
 
-## Five-tab shell and onboarding milestone — awaiting approval
+## Five-tab shell and onboarding milestone — approved 2026-12-05
 
-Branch `redhawks/flutter-review` is the integration branch. It contains Agent 1's foundation (`f841ef6`), Agent 2's onboarding (`redhawks/flutter-onboarding`, `e49d577`), and the shell work below. `main` is untouched and DevOps stays paused.
+Branch `redhawks/flutter-review` is the integration branch. It contains Agent 1's foundation (`f841ef6`), Agent 2's onboarding (`redhawks/flutter-onboarding`, `e49d577`), and the shell work below. The user gave visual and functional approval on 2026-12-05. `main` is untouched, merging needs a separate go-ahead, and DevOps stays paused.
 
 What landed:
 

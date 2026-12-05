@@ -4,7 +4,7 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ## [Unreleased]
 
-### Five-tab shell and onboarding integration — `redhawks/flutter-review` (awaiting approval)
+### Five-tab shell and onboarding integration — `redhawks/flutter-review` (user-approved 2026-12-05)
 
 Added
 
