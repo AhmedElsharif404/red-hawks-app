@@ -7,15 +7,15 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [████████░░░░░░░░░░░░] 40%
-Current phase: Frontend   [███░░░░░░░░░░░░░░░░░] 15%
-Current priority: audit   [████████████████████] 100%
-Frontend                  [███░░░░░░░░░░░░░░░░░] 15%
+Overall project           [████████░░░░░░░░░░░░] 42%
+Current phase: Frontend   [██████░░░░░░░░░░░░░░] 30%
+Current priority: shell + onboarding [████████████████████] 100% (user-approved 2026-12-05)
+Frontend                  [██████░░░░░░░░░░░░░░] 30%
 Backend                   [█████████████░░░░░░░] 64%
 AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
 Security implementation   [█████████████░░░░░░░] 64%
-Testing and QA            [█████████░░░░░░░░░░░] 47%
+Testing and QA            [███████████░░░░░░░░░] 53%
 DevOps/deployment         [████░░░░░░░░░░░░░░░░] 18% (paused)
 ```
 
@@ -38,7 +38,7 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 - ✅ Feature-first Clean Architecture modules, Riverpod, routing, Dio, Freezed, secure auth/token storage, themes/dark mode.
 - ✅ Android/iOS native hosts, syllabus upload/review, AI chat, notifications, accessibility-minded UI.
-- ✅ Static analysis and 10 unit tests.
+- ✅ Static analysis and 20 unit/widget tests at the Flutter foundation checkpoint.
 - 🔵 Android and iOS release/device tests await platform toolchains, signing, Firebase, and real identity environments.
 
 ### ✅ Prompt 4 — production RAG
@@ -66,13 +66,16 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 - ✅ Render and audit all 19 PDF design-reference pages.
 - ✅ Inventory all 73 distinct main/secondary screen-state layouts, controls, states, and navigation flows in `FRONTEND-COMPLETION-CHECKLIST.md`.
 - ✅ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
-- ⬜ Complete missing/incorrect screens and sub-screens without fake production data.
+- ✅ Add the PDF-derived design tokens, licensed Inter fonts, persisted English/Spanish/Arabic generated-localization foundation, Arabic RTL coverage, and accessible shared controls.
+- 🔴 Add the approved origami logo after an institution-authorized source asset and redistribution provenance are supplied; the PDF raster is not an approved distributable asset.
+- 🔵 Onboarding 0–0.7, the five-tab shell, the More hub (5), the sign-out confirmation (5.7), and an honest Connect unavailable state (4) are implemented on `redhawks/flutter-review` and were approved by the user on 2026-12-05. They are not merged to `main` yet. The remaining screens and sub-screens are still missing; see `HANDOVER.md` for the list.
+- ⬜ Complete the remaining missing/incorrect screens and sub-screens without fake production data.
 - ⬜ Wire every interactive control to intended behavior or navigation.
 - ⬜ Verify logo, colors, typography, animation, light/dark mode, localization, responsiveness, and accessibility.
 - ⬜ Complete loading, empty, error, success, and offline states.
-- ⬜ Pass Flutter formatting, analysis, unit/widget/navigation tests, and applicable integration tests.
-- ⬜ Capture screenshots organized by original screen numbering.
-- ⬜ Provide local launch/preview instructions and stop for user visual/functional approval.
+- 🔵 Formatting, fatal analysis, and 156 unit/widget/navigation tests pass on the combined branch. Device integration tests were not run: no Android/iOS SDK, device, or test identity was available.
+- 🔵 Milestone screenshots captured by PDF ID from the synthetic web preview (all nine onboarding layouts, the five tabs, Connect unavailable, and dark, Arabic RTL, Spanish and wide-layout views). The remaining layouts are pending.
+- 🔵 Preview: `flutter run -d chrome -t lib/main_preview.dart --web-port 8787` from `red-hawks/apps/mobile`. Visual and functional approval received on 2026-12-05.
 
 ### ⬜ Prompt 6 — QA
 
@@ -98,7 +101,8 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 1. ✅ Save and verify the partial Prompt 5 checkpoint on GitHub.
 2. ✅ Render/inspect all 19 pages and publish the 73-layout audit.
-3. ⬜ On the next session, build the design system/assets/localization and correct the five-tab shell before feature screens.
-4. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
-5. ⬜ Resume Prompt 5 only after explicit approval.
+3. ✅ Build the design system/font/localization foundation and document the missing approved-logo provenance gate.
+4. ✅ Five-tab shell, onboarding integration, More hub, and Connect unavailable state are done on `redhawks/flutter-review` and user-approved (2026-12-05). Merging to `main` needs a separate go-ahead.
+5. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
+6. ⬜ Resume Prompt 5 only after explicit approval.
 

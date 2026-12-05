@@ -70,6 +70,7 @@ class _AiChatScreenState extends ConsumerState<AiChatScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: courses.when(
                 data: (items) => DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: items.any((item) => item.id == chat.courseId)
                       ? chat.courseId
                       : null,
