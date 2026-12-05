@@ -63,6 +63,16 @@ Then open `http://localhost:8787/` for the index, or jump straight to a screen w
 
 Verified on the combined branch: dependency resolution, code generation (no changes), `dart format` check, `flutter analyze --fatal-infos --fatal-warnings`, and `flutter test` (156 passed). Screenshots named by PDF ID were captured from the web preview using synthetic data and kept outside Git in the workspace `review-artifacts/flutter-review/screenshots/`.
 
+PDF audit of this milestone, screen by screen:
+
+- Tab bar: matches (five tabs, crimson selection, mirrored in Arabic; rail on wide screens).
+- 0 Welcome and 0.7 Choose language: match, apart from the missing approved origami logo (typographic fallback).
+- 0.1, 0.2, 0.3, 0.3.1, 0.4, 0.6: match the layouts. Local password fields are intentionally replaced by hosted Entra hand-offs.
+- 0.5 Optional preferences: matches, but has no back chevron.
+- 1 Home, 2 Courses, 3 Calendar: still the earlier approximate screens. Home also shows "12:00 AM" beside "Time TBD" for date-only items, a pre-existing formatting bug.
+- 4 Connect: honest unavailable state instead of the Study Buddy hawks (intentional).
+- 5 More: structure matches. Taller 48 px rows push Sign out below the fold on a 390 × 844 phone, and the profile row shows the display name and an initial rather than a username and person icon.
+
 Not verified (no SDKs, devices, or test identities were available): live Entra sign-in, registration and recovery; live API data; Firebase push; Android and iOS builds; device integration tests. Preview and widget passes do not establish these native flows.
 
 Not yet implemented and deliberately shown as unavailable or combined:
