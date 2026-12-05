@@ -42,7 +42,38 @@ Implemented and locally verified before the priority change:
 
 Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are absent locally. Terraform, GitHub Actions, Azure resources, and deployment/DR scripts remain unstarted.
 
-## Current frontend resume point
+## Five-tab shell and onboarding milestone — awaiting approval
+
+Branch `redhawks/flutter-review` is the integration branch. It contains Agent 1's foundation (`f841ef6`), Agent 2's onboarding (`redhawks/flutter-onboarding`, `e49d577`), and the shell work below. `main` is untouched and DevOps stays paused.
+
+What landed:
+
+- `lib/app/app_shell.dart`: `Home / Courses / Calendar / Connect / More` with translated labels, preserved per-tab back stacks, reselect-to-root, and a navigation rail at 840 px and wider.
+- `lib/core/routing/app_router.dart`: one router built from `appRoutes()`, refreshed by auth and onboarding state. Onboarding routes sit outside the shell. `/ask` lives in the Courses branch, `/notifications` in the Home branch, and `/settings` plus `/more/{progress,campus-resources,tutoring,help}` in the More branch.
+- `lib/features/connect/` and `lib/features/more/`: the Connect unavailable state, the More hub, and unavailable screens.
+- `lib/preview/` and `lib/main_preview.dart`: the separate preview with synthetic fixtures. `lib/main.dart` never imports it, and `test/core/routing/app_router_test.dart` fails if it ever does.
+
+Run the preview from `red-hawks/apps/mobile`:
+
+```powershell
+flutter run -d chrome -t lib/main_preview.dart --web-port 8787
+```
+
+Then open `http://localhost:8787/` for the index, or jump straight to a screen with `?screen=<PDF id>&locale=en|es|ar&theme=light|dark&signIn=success|cancel|failure`, for example `http://localhost:8787/?screen=4&locale=ar&theme=dark`. Screen IDs are `0`, `0.1`, `0.2`, `0.3`, `0.3.1`, `0.4`, `0.5`, `0.6`, `0.7`, `1`–`5`, plus `course`, `ask`, `settings` and `notifications`. The banner's MENU link returns to the index. A static build also works: `flutter build web -t lib/main_preview.dart --no-web-resources-cdn`, then serve `build/web`.
+
+Verified on the combined branch: dependency resolution, code generation (no changes), `dart format` check, `flutter analyze --fatal-infos --fatal-warnings`, and `flutter test` (156 passed). Screenshots named by PDF ID were captured from the web preview using synthetic data and kept outside Git in the workspace `review-artifacts/flutter-review/screenshots/`.
+
+Not verified (no SDKs, devices, or test identities were available): live Entra sign-in, registration and recovery; live API data; Firebase push; Android and iOS builds; device integration tests. Preview and widget passes do not establish these native flows.
+
+Not yet implemented and deliberately shown as unavailable or combined:
+
+- Connect 4.2–4.2.3 and 4.2a (Study Buddy) show an unavailable state until the Study Buddy APIs exist.
+- Tutoring 4.1/4.1.1, Campus resources 4.3/4.3.1, Progress 5.2–5.2.3, and Help 5.6–5.6.2 open unavailable screens from More.
+- Profile 5.1, Accessibility 5.3, Notification settings 5.4, and Privacy 5.5 rows open the existing combined `/settings` screen; their dedicated layouts are still missing.
+- More-screen strings that have no ARB key yet live in `lib/app/l10n/shell_strings.dart` (English, Spanish, Arabic) and should move to the ARB catalogs.
+- Files changed outside Agent 3's ownership, all small: `course_detail_screen.dart` (push `/ask`), `dashboard_screen.dart` (header overflow), `ai_chat_screen.dart` (course picker overflow), and the onboarding test harness (generated localization delegates).
+
+## Previous frontend resume point
 
 The visual/code audit is complete in `FRONTEND-COMPLETION-CHECKLIST.md`: 19/19 PDF pages inspected, 73 distinct layouts inventoried, 11 approximate route screens present but incomplete, 62 missing/not separate, and 0 fully design-matched plus widget/navigation/screenshot verified. The prior 80% was feature scaffolding. The design-system/localization foundation is now implemented and focused-tested; evidence-based frontend completion is 20% while feature screens, navigation, goldens, and native verification remain.
 
@@ -111,6 +142,7 @@ dart run build_runner build --delete-conflicting-outputs
 dart format --output=none --set-exit-if-changed lib test integration_test
 flutter analyze --fatal-infos --fatal-warnings
 flutter test
+flutter run -d chrome -t lib/main_preview.dart --web-port 8787   # synthetic preview only
 flutter test integration_test -d <android-device-id>
 
 # Database — from repository root against an isolated database

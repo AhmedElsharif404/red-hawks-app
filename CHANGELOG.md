@@ -4,6 +4,37 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ## [Unreleased]
 
+### Five-tab shell and onboarding integration — `redhawks/flutter-review` (awaiting approval)
+
+Added
+
+- Approved `Home / Courses / Calendar / Connect / More` shell with translated labels, per-tab back stacks, reselect-to-root, and a navigation rail at 840 px and wider.
+- Agent 2 onboarding screens 0–0.7 merged and wired to the existing auth guard: signed-out users land on Welcome, `/sign-in?from=` links still work, unsafe return targets are dropped, and private routes stay protected after sign-out.
+- More hub (5) with notifications bell, profile, progress, campus resources, tutoring, campus support, settings rows, help, and a confirmed sign-out (5.7).
+- Honest Connect unavailable state (4) until Study Buddy APIs exist, and unavailable screens for Progress, Campus resources, Tutoring, and Help.
+- Separate preview entry point `lib/main_preview.dart` with synthetic fixtures in `lib/preview/`, a labeled "PREVIEW · simulated data" banner, an index of every milestone screen by PDF ID, and simulated sign-in success/cancel/failure. `lib/main.dart` never imports it (enforced by a test).
+- Flutter web platform files, used only to run the preview in a browser.
+- 25 router tests: tab set and labels, back stacks, reselect, Arabic RTL tabs, wide rail, protected redirects, deep-link restoration, `/ask` and `/settings` compatibility, notification and Home course links, Connect and More unavailable states, sign-out cancel/confirm, onboarding happy path and cancellations, preview launch, and the production import graph.
+
+Changed
+
+- `/ask` stays routable inside the Courses tab; course detail now pushes it so Back returns to the course.
+- `/settings` stays routable inside the More tab for existing callers.
+- `/notifications` moved inside the shell. go_router 18 cannot push a tab route over a root-level page, so notification course links crashed before this change.
+
+Fixed
+
+- Dashboard "Coming up" header overflowed on narrow phones and at large text sizes.
+- Ask Your Syllabus course picker overflowed with long course titles.
+- More tile groups now paint ink feedback (a `Material` replaces a coloured `DecoratedBox`).
+
+Verified
+
+- Dependency resolution, `dart format` check, `flutter analyze --fatal-infos --fatal-warnings` (no issues), and `flutter test` (156 passed, 0 failed).
+- `flutter build web -t lib/main_preview.dart` builds; screenshots captured from it with synthetic data only.
+- Not verified: live Entra identity, live API, Firebase push, Android and iOS devices. No device SDKs or test identities were available, so preview and widget passes do not establish native flows.
+
+
 ### In progress
 
 - Prompt 5 is paused at a verified partial checkpoint while the complete Flutter screen/control/navigation audit and implementation take priority.
