@@ -6,7 +6,15 @@ All notable project milestones are recorded here. Dates use America/New_York.
 
 ### In progress
 
-- Prompt 5 is paused at a verified partial checkpoint while the complete Flutter screen/control/navigation audit and implementation take priority.
+- Prompt 5 remains paused while a runnable Flutter web demo and the complete Flutter screen/control/navigation implementation take priority.
+
+### Demo foundation
+
+- Added an explicit compile-time `RED_HAWKS_DEMO_MODE` that keeps production as the default, bypasses external identity/Firebase only in demo builds, and injects isolated sample repositories without credentials or student data.
+- Added the Flutter web host and Red Hawks web/PWA metadata.
+- Made syllabus PDF selection/upload byte-based so the workflow compiles for both browsers and native platforms.
+- Demo API coverage now includes sign-in, dashboard, courses, assignment completion, calendar, preferences, notifications, syllabus review, and clearly labelled non-live AI response/citation behavior.
+- Strict Flutter analysis passed, 10/10 tests passed, and the release web demo compiled successfully.
 
 ### Audited
 

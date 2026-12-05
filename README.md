@@ -40,6 +40,14 @@ flutter analyze --fatal-infos --fatal-warnings
 flutter test
 ```
 
+To preview the isolated local web demo without external credentials:
+
+```powershell
+flutter run -d chrome --dart-define=RED_HAWKS_DEMO_MODE=true
+```
+
+The demo is a separately compiled, visibly labelled review environment. Production remains the default and does not fall back to sample data.
+
 Detailed setup, configuration names, database commands, and external prerequisites are in `HANDOVER.md`.
 
 ## Security

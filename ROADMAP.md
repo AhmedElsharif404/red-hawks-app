@@ -7,15 +7,15 @@ Percentages are weighted by remaining engineering and verification work, not fil
 ## Progress snapshot — 2026-12-05
 
 ```text
-Overall project           [████████░░░░░░░░░░░░] 40%
-Current phase: Frontend   [███░░░░░░░░░░░░░░░░░] 15%
-Current priority: audit   [████████████████████] 100%
-Frontend                  [███░░░░░░░░░░░░░░░░░] 15%
+Overall project           [████████░░░░░░░░░░░░] 41%
+Current phase: Frontend   [████░░░░░░░░░░░░░░░░] 20%
+Current priority: demo    [████████░░░░░░░░░░░░] 40%
+Frontend                  [████░░░░░░░░░░░░░░░░] 20%
 Backend                   [█████████████░░░░░░░] 64%
 AI integration            [██████████████████░░] 90%
 Database                  [█████████████████░░░] 85%
 Security implementation   [█████████████░░░░░░░] 64%
-Testing and QA            [█████████░░░░░░░░░░░] 47%
+Testing and QA            [██████████░░░░░░░░░░] 49%
 DevOps/deployment         [████░░░░░░░░░░░░░░░░] 18% (paused)
 ```
 
@@ -66,6 +66,8 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 - ✅ Render and audit all 19 PDF design-reference pages.
 - ✅ Inventory all 73 distinct main/secondary screen-state layouts, controls, states, and navigation flows in `FRONTEND-COMPLETION-CHECKLIST.md`.
 - ✅ Compare the inventory with routes, widgets, controllers, repositories, tests, and approved changes.
+- ✅ Add an isolated, visibly labelled compile-time demo environment and a successful Flutter web release build.
+- ✅ Verify the demo foundation with strict analysis and 10/10 automated tests.
 - ⬜ Complete missing/incorrect screens and sub-screens without fake production data.
 - ⬜ Wire every interactive control to intended behavior or navigation.
 - ⬜ Verify logo, colors, typography, animation, light/dark mode, localization, responsiveness, and accessibility.
@@ -98,7 +100,7 @@ DevOps/deployment         [████░░░░░░░░░░░░░�
 
 1. ✅ Save and verify the partial Prompt 5 checkpoint on GitHub.
 2. ✅ Render/inspect all 19 pages and publish the 73-layout audit.
-3. ⬜ On the next session, build the design system/assets/localization and correct the five-tab shell before feature screens.
+3. 🟡 Correct the five-tab shell to `Home/Courses/Calendar/Connect/More`, add the persistent demo disclosure, and verify the core demo journey in a real browser.
 4. ⬜ Implement and verify frontend gaps in reference order, capture screenshots, then stop for user approval.
 5. ⬜ Resume Prompt 5 only after explicit approval.
 

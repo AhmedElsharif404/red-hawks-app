@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:red_hawks_mobile/features/syllabus/data/syllabus_repository.dart';
@@ -15,10 +17,10 @@ void main() {
     expect(
       () => repository.upload(
         courseId: 'course-1',
-        file: const SyllabusFile(
+        file: SyllabusFile(
           name: 'syllabus.docx',
-          path: 'unused',
           bytes: 10,
+          data: Uint8List(10),
         ),
       ),
       throwsA(isA<FormatException>()),
@@ -29,10 +31,10 @@ void main() {
     expect(
       () => repository.upload(
         courseId: 'course-1',
-        file: const SyllabusFile(
+        file: SyllabusFile(
           name: 'syllabus.pdf',
-          path: 'unused',
           bytes: 25 * 1024 * 1024 + 1,
+          data: Uint8List(25 * 1024 * 1024 + 1),
         ),
       ),
       throwsA(isA<FormatException>()),

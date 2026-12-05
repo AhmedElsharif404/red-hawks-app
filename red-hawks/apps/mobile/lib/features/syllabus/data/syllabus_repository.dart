@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -24,12 +23,12 @@ final syllabusRepositoryProvider = Provider<SyllabusRepository>(
 class SyllabusFile {
   const SyllabusFile({
     required this.name,
-    required this.path,
     required this.bytes,
+    required this.data,
   });
   final String name;
-  final String path;
   final int bytes;
+  final Uint8List data;
 }
 
 class StartedImport {
@@ -68,7 +67,10 @@ class ApiSyllabusRepository implements SyllabusRepository {
         'The syllabus must be a non-empty PDF no larger than 25 MB.',
       );
     }
-    final bytes = await File(file.path).readAsBytes();
+    final bytes = file.data;
+    if (bytes.length != file.bytes) {
+      throw const FormatException('The selected PDF could not be read safely.');
+    }
     _verifyPdfSignature(bytes);
     final digest = sha256.convert(bytes).toString();
     final grant = UploadGrant.fromJson(

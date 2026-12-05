@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum AppEnvironment { development, test, staging, production }
+enum AppEnvironment { demo, development, test, staging, production }
 
 final appConfigProvider = Provider<AppConfig>(
   (ref) => throw StateError('AppConfig must be overridden during bootstrap.'),
@@ -30,6 +30,9 @@ class AppConfig {
   });
 
   factory AppConfig.fromEnvironment() {
+    const demoMode = bool.fromEnvironment('RED_HAWKS_DEMO_MODE');
+    if (demoMode) return AppConfig.demo();
+
     const environmentValue = String.fromEnvironment(
       'RED_HAWKS_ENV',
       defaultValue: 'development',
@@ -82,6 +85,24 @@ class AppConfig {
     return config;
   }
 
+  factory AppConfig.demo() => AppConfig(
+    environment: AppEnvironment.demo,
+    apiBaseUri: Uri.parse('https://demo.invalid/api/v1'),
+    entraIssuer: 'https://demo.invalid',
+    entraClientId: 'red-hawks-demo',
+    redirectUri: 'edu.cuny.lagcc.redhawks://oauth/callback',
+    postLogoutRedirectUri: 'edu.cuny.lagcc.redhawks://oauth/logout',
+    apiScope: 'redhawks.demo',
+    firebaseProjectId: 'red-hawks-demo',
+    firebaseMessagingSenderId: '0',
+    firebaseStorageBucket: 'red-hawks-demo.invalid',
+    firebaseAndroidAppId: 'demo-android',
+    firebaseIosAppId: 'demo-ios',
+    firebaseAndroidApiKey: 'demo-only-not-a-credential',
+    firebaseIosApiKey: 'demo-only-not-a-credential',
+    firebaseIosBundleId: 'edu.cuny.lagcc.redhawks.demo',
+  );
+
   final AppEnvironment environment;
   final Uri apiBaseUri;
   final String entraIssuer;
@@ -100,6 +121,7 @@ class AppConfig {
   final String firebaseIosBundleId;
 
   bool get isProduction => environment == AppEnvironment.production;
+  bool get isDemo => environment == AppEnvironment.demo;
 
   List<String> get oidcScopes => <String>[
     'openid',

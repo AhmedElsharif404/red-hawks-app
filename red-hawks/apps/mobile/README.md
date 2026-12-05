@@ -2,7 +2,21 @@
 
 Production Flutter client using feature-first Clean Architecture, Riverpod, GoRouter, Freezed, Dio, Microsoft Entra ID, and Firebase Cloud Messaging.
 
-The checked-in project contains the Dart application, generated Freezed/JSON sources, Android host, iOS host, unit tests, and a device integration test. No mock data is used by the runtime application.
+The checked-in project contains the Dart application, generated Freezed/JSON sources, Android/iOS/web hosts, unit tests, and a device integration test. Production remains the default runtime and never uses sample data. A separately compiled, visibly labelled demo mode is available for local product review when external credentials are unavailable.
+
+## Local web demo
+
+The demo build is isolated behind a compile-time flag, skips external identity/Firebase initialization, and uses non-sensitive preview fixtures. It cannot be enabled accidentally by a production environment value.
+
+```powershell
+flutter pub get
+flutter run -d chrome --dart-define=RED_HAWKS_DEMO_MODE=true
+
+# Release compilation gate
+flutter build web --release --dart-define=RED_HAWKS_DEMO_MODE=true
+```
+
+Every demo surface must remain visibly identified as sample/demo content. Simulated syllabus answers must never be presented as live Azure OpenAI output.
 
 ## Required build configuration
 
@@ -48,6 +62,7 @@ The proposed bundle/application ID is `edu.cuny.lagcc.redhawks`. The university 
 - Freezed and JSON sources generated successfully
 - `flutter analyze --fatal-infos --fatal-warnings`: no issues
 - 10 unit tests: all passing
+- Demo web release build: passing
 - Android/iOS XML and plist files: well formed
 
 An Android SDK and macOS/Xcode signing host are required for APK/AAB and IPA builds. Device integration tests intentionally are not treated as passing until CI runs them on supported Android/iOS infrastructure.

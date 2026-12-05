@@ -111,8 +111,8 @@ class SyllabusUploadScreen extends ConsumerWidget {
     );
     if (file == null) return;
     final length = await file.length();
-    final path = file.path;
-    if (path == null || length == null) {
+    final bytes = await file.readAsBytes();
+    if (length == null || length != bytes.length) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -122,7 +122,9 @@ class SyllabusUploadScreen extends ConsumerWidget {
       }
       return;
     }
-    controller.select(SyllabusFile(name: file.name, path: path, bytes: length));
+    controller.select(
+      SyllabusFile(name: file.name, bytes: length, data: bytes),
+    );
   }
 }
 

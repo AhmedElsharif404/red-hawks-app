@@ -1,6 +1,6 @@
 # Red Hawks checkpoint handover
 
-Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at their documented verification levels. Prompt 5 is explicitly paused by the user at a safe partial checkpoint. Active work is the complete Flutter frontend audit/implementation/review against the approved 19-page PDF. Do not resume Prompt 5 without explicit user approval.
+Checkpoint date: 2026-12-05 (America/New_York). Prompts 1–4 are complete at their documented verification levels. Prompt 5 is explicitly paused by the user at a safe partial checkpoint. Active work is a runnable Flutter demo followed by the complete frontend audit/implementation/review against the approved 19-page PDF. Do not resume Prompt 5 without explicit user approval.
 
 ## Completed packages
 
@@ -43,6 +43,8 @@ Implemented and locally verified before the priority change:
 Docker builds/scans are 🔵 because Docker, Trivy, Terraform, and Azure CLI are absent locally. Terraform, GitHub Actions, Azure resources, and deployment/DR scripts remain unstarted.
 
 ## Current frontend resume point
+
+The `frontend/demo-foundation` branch now contains a verified first runnable-demo milestone: an explicit compile-time `RED_HAWKS_DEMO_MODE`, isolated preview repositories, browser-safe syllabus file handling, and a Flutter web host. Production remains the default and still requires real Entra/Firebase/API configuration. Strict analysis passed, 10/10 tests passed, and `flutter build web --release --dart-define=RED_HAWKS_DEMO_MODE=true` succeeded. Next, correct the navigation shell to `Home/Courses/Calendar/Connect/More`, add a persistent demo disclosure, add demo-focused tests, and exercise the journey in a real browser.
 
 The visual/code audit is complete in `FRONTEND-COMPLETION-CHECKLIST.md`: 19/19 PDF pages inspected, 73 distinct layouts inventoried, 11 approximate route screens present but incomplete, 62 missing/not separate, and 0 fully design-matched plus widget/navigation/screenshot verified. The prior 80% was feature scaffolding; evidence-based frontend completion is 15%.
 
@@ -91,6 +93,8 @@ dart run build_runner build --delete-conflicting-outputs
 dart format --output=none --set-exit-if-changed lib test integration_test
 flutter analyze --fatal-infos --fatal-warnings
 flutter test
+flutter build web --release --dart-define=RED_HAWKS_DEMO_MODE=true
+flutter run -d chrome --dart-define=RED_HAWKS_DEMO_MODE=true
 flutter test integration_test -d <android-device-id>
 
 # Database — from repository root against an isolated database

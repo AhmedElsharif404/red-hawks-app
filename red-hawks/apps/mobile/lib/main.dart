@@ -8,7 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/red_hawks_app.dart';
 import 'core/config/app_config.dart';
+import 'core/network/api_client.dart';
 import 'core/storage/preferences.dart';
+import 'demo/demo_environment.dart';
+import 'features/authentication/data/authentication_repository.dart';
+import 'features/notifications/data/notification_repository.dart';
+import 'features/syllabus/data/syllabus_repository.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -24,18 +29,30 @@ Future<void> main() async {
       WidgetsFlutterBinding.ensureInitialized();
       final config = AppConfig.fromEnvironment();
       final preferences = await SharedPreferences.getInstance();
-      await Firebase.initializeApp(options: config.firebaseOptions);
-      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      if (!config.isDemo) {
+        await Firebase.initializeApp(options: config.firebaseOptions);
+        FirebaseMessaging.onBackgroundMessage(
+          firebaseMessagingBackgroundHandler,
+        );
+      }
 
-      runApp(
-        ProviderScope(
-          overrides: [
-            appConfigProvider.overrideWithValue(config),
-            sharedPreferencesProvider.overrideWithValue(preferences),
-          ],
-          child: const RedHawksApp(),
-        ),
-      );
+      final overrides = [
+        appConfigProvider.overrideWithValue(config),
+        sharedPreferencesProvider.overrideWithValue(preferences),
+      ];
+      if (config.isDemo) {
+        final demo = DemoEnvironment();
+        overrides.addAll([
+          apiClientProvider.overrideWithValue(demo.api),
+          authenticationRepositoryProvider.overrideWithValue(
+            demo.authentication,
+          ),
+          notificationRepositoryProvider.overrideWithValue(demo.notifications),
+          syllabusRepositoryProvider.overrideWithValue(demo.syllabus),
+        ]);
+      }
+
+      runApp(ProviderScope(overrides: overrides, child: const RedHawksApp()));
     },
     (error, stackTrace) {
       // Production telemetry adapter records a redacted fatal event. Never print
