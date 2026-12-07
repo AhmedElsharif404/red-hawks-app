@@ -3,12 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../storage/preferences.dart';
 
+export '../../l10n/locale_controller.dart'
+    show AppLanguage, LocaleController, localeProvider;
+
 final themeModeProvider = NotifierProvider<ThemeModeController, ThemeMode>(
   ThemeModeController.new,
-);
-
-final localeProvider = NotifierProvider<LocaleController, Locale>(
-  LocaleController.new,
 );
 
 class ThemeModeController extends Notifier<ThemeMode> {
@@ -26,22 +25,5 @@ class ThemeModeController extends Notifier<ThemeMode> {
   Future<void> setMode(ThemeMode mode) async {
     state = mode;
     await ref.read(sharedPreferencesProvider).setString(_key, mode.name);
-  }
-}
-
-class LocaleController extends Notifier<Locale> {
-  static const _key = 'appearance.locale';
-
-  @override
-  Locale build() {
-    final value = ref.watch(sharedPreferencesProvider).getString(_key);
-    return Locale(value ?? 'en');
-  }
-
-  Future<void> setLocale(Locale locale) async {
-    state = locale;
-    await ref
-        .read(sharedPreferencesProvider)
-        .setString(_key, locale.languageCode);
   }
 }

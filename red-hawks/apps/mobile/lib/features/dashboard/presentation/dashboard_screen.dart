@@ -104,7 +104,9 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: <Widget>[
-      Text(title, style: Theme.of(context).textTheme.titleLarge),
+      Flexible(
+        child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+      ),
       ?action,
     ],
   );

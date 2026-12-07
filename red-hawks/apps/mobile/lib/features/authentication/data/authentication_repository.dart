@@ -16,9 +16,25 @@ final authenticationRepositoryProvider = Provider<AuthenticationRepository>(
   ),
 );
 
+enum HostedIdentityPrompt {
+  selectAccount('select_account'),
+  create('create');
+
+  const HostedIdentityPrompt(this.parameter);
+  final String parameter;
+}
+
+class HostedFlowCancelledException implements Exception {
+  const HostedFlowCancelledException();
+}
+
 abstract interface class AuthenticationRepository {
   Future<AuthSession?> restore();
-  Future<AuthSession> signIn({required bool preferGoogle});
+  Future<AuthSession> signIn({
+    required bool preferGoogle,
+    HostedIdentityPrompt prompt = HostedIdentityPrompt.selectAccount,
+    String? loginHint,
+  });
   Future<void> signOut();
 }
 
@@ -45,22 +61,35 @@ class EntraAuthenticationRepository implements AuthenticationRepository {
   }
 
   @override
-  Future<AuthSession> signIn({required bool preferGoogle}) async {
+  Future<AuthSession> signIn({
+    required bool preferGoogle,
+    HostedIdentityPrompt prompt = HostedIdentityPrompt.selectAccount,
+    String? loginHint,
+  }) async {
     final parameters = <String, String>{};
     if (preferGoogle) {
       final hint = _config.googleDomainHint?.trim();
       if (hint != null && hint.isNotEmpty) parameters['domain_hint'] = hint;
     }
-    final response = await _appAuth.authorizeAndExchangeCode(
-      AuthorizationTokenRequest(
-        _config.entraClientId,
-        _config.redirectUri,
-        issuer: _config.entraIssuer,
-        scopes: _config.oidcScopes,
-        promptValues: const <String>['select_account'],
-        additionalParameters: parameters,
-      ),
-    );
+    final trimmedHint = loginHint?.trim();
+    final AuthorizationTokenResponse response;
+    try {
+      response = await _appAuth.authorizeAndExchangeCode(
+        AuthorizationTokenRequest(
+          _config.entraClientId,
+          _config.redirectUri,
+          issuer: _config.entraIssuer,
+          scopes: _config.oidcScopes,
+          loginHint: trimmedHint == null || trimmedHint.isEmpty
+              ? null
+              : trimmedHint,
+          promptValues: <String>[prompt.parameter],
+          additionalParameters: parameters,
+        ),
+      );
+    } on FlutterAppAuthUserCancelledException {
+      throw const HostedFlowCancelledException();
+    }
     final accessToken = response.accessToken;
     final expiry = response.accessTokenExpirationDateTime;
     if (accessToken == null || expiry == null) {
